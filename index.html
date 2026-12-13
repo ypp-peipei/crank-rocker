@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="拖动曲柄、调节杆长与转速，观察曲柄摇杆机构的运动轨迹、极限位置、摇杆角度和速度。">
+<meta name="theme-color" content="#ffffff">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="曲柄摇杆">
+<link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
+<link rel="icon" type="image/png" href="./icon.png">
+<title>曲柄摇杆机构 · 运动学仿真</title>
+<style>
+:root {
+  color-scheme:light;
+  --ink:#182338; --body:#37465c; --sub:#64748b; --quiet:#78869b;
+  --line:#e0e6ef; --blue:#285ff0; --wash:#edf3ff; --paper:#f3f6fa;
+  --a:#3268f5; --b:#0dac97; --c:#f28a26; --d:#687993;
+  --gap:clamp(16px,1.45vw,24px); --side:clamp(306px,25vw,374px);
+  --edge:clamp(20px,2.45vw,48px); --pad:clamp(20px,1.65vw,28px);
+  --header:72px; --lower:clamp(226px,26.8vh,310px);
+  --upper:clamp(508px,calc(100dvh - var(--header) - var(--gap) * 3 - var(--lower)),740px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border:0;background:none;cursor:pointer;user-select:none;touch-action:manipulation}
+button,input{margin:0;padding:0}
+button{transition:color .15s,background .15s,box-shadow .15s}
+button:focus-visible,input:focus-visible{outline:3px solid #8db4ff;outline-offset:3px}
+button:hover{color:var(--blue)}
+.icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.wrapper{width:100%;max-width:1640px;margin:auto;padding-inline:var(--edge)}
+.top{background:white;border-bottom:1px solid var(--line)}
+.top .wrapper,.row,.title,.actions,.brand,.section-heading,.legend,.legend span,.player,.transport,.angle-control,.entry,.dir,.field-head,.status,.readout,.hint,.name,.overlay-tools{display:flex;align-items:center}
+.top .wrapper{height:calc(var(--header) - 1px);justify-content:space-between}
+.brand{gap:13px}
+.brandmark{width:39px;height:39px;filter:drop-shadow(0 2px 2px #3158bd16)}
+h1{font-size:21px;font-weight:650;letter-spacing:.02em}
+.subtitle{color:var(--sub);font-size:15px;padding-left:17px;margin-left:4px;border-left:1px solid #d6deea;line-height:1.25}
+.actions{gap:22px}
+.textbtn{font-weight:500;color:var(--body);height:36px}
+.outline{padding:0 15px;height:37px;border:1px solid #d7dfeb;border-radius:9px;background:#fff;color:var(--body);font-weight:500;box-shadow:0 2px 3px #19376c06}
+.outline:hover,.tool:hover{background:#f7faff;border-color:#bbcdec}
+.actions .icon{width:17px}
+main.wrapper{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:var(--upper) var(--lower);gap:var(--gap);padding-block:var(--gap)}
+.panel{min-width:0;border-radius:16px;border:1px solid var(--line);background:white;box-shadow:0 2px 5px #233e6d04,0 4px 14px #19395703}
+.title{gap:10px}
+h2{font-size:17px;font-weight:620;letter-spacing:.01em}
+.title>.icon{width:20px;height:20px;stroke-width:2;color:var(--blue)}
+.section-heading,.field-head,.readout,.dir{justify-content:space-between}
+.section-heading{flex:none;min-height:32px}
+.sim{display:flex;flex-direction:column;overflow:hidden}
+.field{position:relative;flex:1;min-height:0;background-color:#fafdff;background-image:radial-gradient(circle,#d8e1ee .85px,transparent 1px);background-size:20px 20px;background-position:center;isolation:isolate;user-select:none;-webkit-user-select:none}
+#mechanism{display:block;position:absolute;inset:0;width:100%;height:100%;overflow:visible;touch-action:none}
+.legend{position:absolute;left:var(--pad);top:23px;gap:clamp(16px,1.6vw,30px);color:#42526a;font-size:13px;font-weight:500;pointer-events:none}
+.legend span{gap:8px}
+.legend i,.name i{display:inline-block;flex:none;background:var(--tone)}
+.legend i{width:20px;height:5px;border-radius:10px}
+.overlay-tools{position:absolute;right:16px;top:15px;gap:8px}
+.tool{height:35px;width:35px;border-radius:9px;background:#ffffffef;border:1px solid var(--line);color:#4b5c73;box-shadow:0 2px 4px #1a376207}
+.tool[aria-expanded="true"]{background:var(--wash);color:var(--blue)}
+#options{position:absolute;right:43px;top:43px;width:190px;z-index:3;box-shadow:0 10px 30px #172c5020,0 2px 6px #172c5008;border:1px solid var(--line);border-radius:13px;background:#fff;padding:7px}
+#options label{display:flex;align-items:center;justify-content:space-between;padding:10px;cursor:pointer;border-radius:7px;font-size:14px}
+#options label:hover{background:var(--paper)}
+#options input{appearance:none;-webkit-appearance:none;width:32px;height:19px;border-radius:20px;background:#cbd5e1;cursor:pointer}
+#options input:before{content:"";display:block;width:15px;height:15px;margin:2px;border-radius:50%;background:white;box-shadow:0 1px 3px #22335530}
+#options input:checked{background:var(--blue)}
+#options input:checked:before{transform:translateX(13px)}
+.hint{position:absolute;bottom:16px;left:var(--pad);gap:6px;color:var(--sub);font-size:12.5px;pointer-events:none}
+.hint .icon{width:16px}
+.scale{position:absolute;bottom:18px;right:var(--pad);font-size:11.5px;text-align:center;color:#62728b;line-height:1.6;pointer-events:none}
+#ruler{display:block;height:6px;border:1.4px solid #7586a0;border-top:0}
+.player{flex:none;height:clamp(74px,8.6vh,90px);gap:var(--pad);padding-inline:var(--pad);border-top:1px solid var(--line)}
+.transport{gap:13px}
+.transport button{width:33px;height:40px;color:var(--body);border-radius:9px}
+.transport button:hover{color:var(--blue);background:var(--wash)}
+.transport .icon{width:18px;height:18px;fill:currentColor;stroke-width:2.3}
+#play{color:white;background:var(--blue);border-radius:50%;width:46px;height:46px;box-shadow:0 4px 10px #245bed32}
+#play:hover{background:#104ddb;box-shadow:0 4px 15px #245bed52}
+#play .icon{width:20px;height:20px}
+#play .play-icon{margin-left:2px}
+.player .divider{width:1px;background:var(--line);height:29px}
+.angle-control{flex:1;gap:17px}
+.angle-control label{white-space:nowrap;color:var(--body);font-weight:500}
+.entry{height:32px;background:#fcfdff;flex:none;border:1px solid #dbe2ec;border-radius:7px;gap:7px;padding:0 10px;color:var(--sub);font-size:13px;cursor:text}
+.entry:focus-within{box-shadow:0 0 0 3px #3268f51a;background:white;border-color:#769cfc}
+.entry input{display:block;background:none;appearance:textfield;-moz-appearance:textfield;border:0;outline:none;text-align:right;font-size:14px;font-weight:550;color:var(--ink);width:43px;min-width:0}
+.entry input::-webkit-inner-spin-button,.entry input::-webkit-outer-spin-button{appearance:none;margin:0}
+.entry span{width:26px}
+.angle-control .entry{height:35px;gap:2px;color:var(--ink);font-size:15px;padding:0 11px}
+.angle-control .entry input{font-size:15px;width:46px}
+input[type="range"]{display:block;flex:1;min-width:0;width:100%;appearance:none;-webkit-appearance:none;cursor:pointer;touch-action:pan-y;height:24px;--tone:inherit;background:linear-gradient(to right,var(--tone,var(--blue)) 0 var(--fill),#e6ebf3 var(--fill) 100%) center/100% 5px no-repeat;border-radius:8px}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border:2.5px solid var(--tone,var(--blue));border-radius:50%;background:white;box-shadow:0 1px 4px #123b7924}
+input[type="range"]::-moz-range-thumb{width:11px;height:11px;border:2.5px solid var(--tone,var(--blue));border-radius:50%;background:white;box-shadow:0 1px 4px #123b7924}
+input[type="range"]:hover::-webkit-slider-thumb{box-shadow:0 0 0 5px color-mix(in srgb,var(--tone,var(--blue)) 10%,transparent)}
+#theta{--tone:var(--blue)}
+.parameters,.results,.chart{padding:clamp(16px,2.2vh,27px) var(--pad);display:flex;flex-direction:column}
+#reset{font-size:13px;color:var(--sub);gap:5px;height:32px;padding-left:10px}
+#reset:hover{color:var(--blue)}
+#reset .icon{width:15px;height:15px}
+#fields{display:flex;flex:1;flex-direction:column;justify-content:space-evenly}
+.param{position:relative}
+.field-head{margin-bottom:3px}
+.name{gap:7px;cursor:pointer;color:#29384f;font-weight:500}
+.name i{width:9px;height:9px;border-radius:50%;margin-right:2px}
+.name small{color:#6a7990;font-size:13px;font-weight:450}
+#speedGroup{flex:none;border-top:1px solid var(--line);padding-top:clamp(14px,2.2vh,26px);margin-top:3px;--tone:var(--blue)}
+.dir{margin-top:clamp(10px,1.75vh,20px);color:var(--body);font-weight:500}
+.segment{display:flex;align-items:center;padding:3px;border:1px solid #e8edf4;background:#f3f6fa;border-radius:9px;gap:2px}
+.segment button{flex:1;gap:5px;font-size:13px;color:#63738b;height:28px;border-radius:6px;padding:0 13px;font-weight:500}
+.segment button:hover{color:#264b94}
+.segment button[aria-pressed="true"]{color:var(--blue);background:white;box-shadow:0 1px 4px #2138561c,0 0 0 1px #21385605}
+.segment .icon{width:15px;height:15px;stroke-width:2}
+.dir .segment{width:70%;max-width:238px}
+.dir .segment button{height:30px;padding:0 5px}
+.results,.chart{padding-block:clamp(15px,2vh,23px)}
+.chart{padding-bottom:14px}
+#plot{display:block;flex:1;min-height:0;position:relative;margin:12px -4px 0;cursor:crosshair;touch-action:none;user-select:none}
+#curve{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#valueLabel{display:none;pointer-events:none}
+#plot.inspect #valueLabel{display:block}
+.status{gap:6px;font-size:12px;color:#677890}
+.status:before{content:"";width:7px;height:7px;background:#94a3b8;border-radius:100%}
+.status.running{color:#06866f}
+.status.running:before{background:#0cb88f;box-shadow:0 0 0 3px #e2f8f0}
+dl{margin:6px 0 0;flex:1;display:grid;grid-template-rows:repeat(4,1fr)}
+.readout{color:#53647e;line-height:1.3}
+.readout+.readout{border-top:1px solid #edf1f6}
+dt,dd{margin:0}
+dd{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:.01em}
+dd small{font-size:14px;font-weight:500}
+.readout:last-child{padding-top:3px}
+body.focus{overflow:hidden}
+body.focus .sim{position:fixed;inset:0;border-radius:0;z-index:10}
+body.focus .player{padding-inline:max(24px,8vw)}
+body.focus .hint{bottom:24px}
+dialog{border:0;border-radius:20px;box-shadow:0 24px 84px #0b1c4240;color:var(--ink);width:min(520px,92vw);padding:24px 28px 28px}
+dialog::backdrop{background:#11264860;backdrop-filter:blur(4px)}
+dialog h3{font-size:15px;margin:19px 0 5px}
+dialog p{color:#50617b;line-height:1.75;font-size:14px}
+#close{border:0;box-shadow:none;background:#f3f6fa}
+kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:5px;background:#fafbfe;padding:1px 6px}
+#notice{position:fixed;z-index:20;bottom:26px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;color:white;background:#243752;padding:11px 19px;border-radius:10px;box-shadow:0 4px 20px #18233821}
+@media(min-width:901px) and (max-height:820px){
+ :root{--header:62px;--gap:15px;--lower:209px;--upper:clamp(448px,calc(100dvh - 316px),508px)}
+ .parameters{padding-block:13px 18px}.field-head{margin-bottom:0}.entry{height:30px}
+ #speedGroup{padding-top:12px}.dir{margin-top:9px}
+ .player{height:67px}.results,.chart{padding-block:12px}
+ .legend{top:19px}.overlay-tools{top:12px}.hint{bottom:12px}.scale{bottom:14px}
+}
+@media(max-width:1100px){
+ :root{--edge:18px;--gap:15px;--pad:18px;--side:286px}
+ .segment button{padding-inline:10px}.transport{gap:6px}.angle-control{gap:12px}
+}
+@media(min-width:901px) and (max-height:763px){
+ :root{--header:58px;--gap:13px;--lower:197px;--upper:clamp(426px,calc(100dvh - 294px),454px)}
+ .parameters{padding-block:10px 13px}.player{height:62px}
+ .parameters .field-head{margin-bottom:-1px}.legend{top:16px}.overlay-tools{top:10px}
+}
+@media(min-width:901px) and (min-height:821px) and (max-height:899px){
+ :root{--header:66px;--gap:17px;--lower:clamp(220px,26vh,234px);--upper:calc(100dvh - 117px - var(--lower))}
+ .parameters{padding-block:15px 18px}
+}
+@media(max-width:900px){
+ :root{--header:64px;--edge:16px;--pad:20px;--gap:14px}
+ main.wrapper{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+ .sim,.chart{grid-column:1/-1}
+ .sim{height:clamp(445px,65vw,548px)}.chart{height:236px;grid-row:2}
+ .parameters{min-height:488px}.results{align-self:start;height:302px}
+ body.focus .sim{height:auto}
+ .actions{gap:15px}
+ #valueLabel{display:block}
+}
+@media(max-width:680px){
+ :root{--edge:11px;--pad:16px;--gap:12px;--header:58px}
+ main.wrapper{display:flex;flex-direction:column}
+ .brand{gap:9px}.brandmark{width:32px;height:32px}h1{font-size:17px}.subtitle{display:none}
+ .actions{gap:4px}.actions button{width:40px;height:40px;border:none;box-shadow:none;padding:0}
+ .actions .icon{width:19px;height:19px}.actions span{display:none}
+ .panel{border-radius:13px}.sim{height:clamp(391px,91vw,476px)}
+ .legend{top:16px;gap:12px;left:14px;font-size:12px}.legend span{gap:5px}.legend i{width:13px;height:4px}
+ .overlay-tools{right:9px;top:8px;gap:4px}.tool{height:34px;width:34px}
+ .hint{font-size:11.5px;bottom:10px;left:13px}.scale{bottom:12px;right:14px;font-size:11px}
+ .player{height:68px;padding-inline:12px;gap:12px}.player .divider{display:none}
+ .transport{gap:3px}.transport button{width:31px}.transport .icon{width:16px;height:16px}
+ #play{width:40px;height:40px} .angle-control{gap:10px}
+ .angle-control .entry{padding:0 8px}.angle-control label{font-size:13px}
+ .entry input,.angle-control .entry input{font-size:16px}
+ .chart{order:1;height:220px;padding:13px 14px}.chart .title{gap:6px}
+ .parameters{order:2;min-height:490px}.results{width:100%;order:3;height:250px}
+ #plot{margin-top:10px}
+ .segment button{padding-inline:9px;font-size:12px;height:28px}
+ .dir .segment button{font-size:14px;height:34px}
+ h2{font-size:16px}.title>.icon{width:18px;height:18px}
+ .entry{height:34px}.field-head{margin-bottom:2px}.name{font-size:15px}
+ #speedGroup{padding-top:14px}.dir{margin-top:12px}
+ body.focus .player{padding-inline:12px}
+}
+@media(max-width:520px){
+ .angle-control label[for]{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .angle-control .entry input{width:43px;font-size:15px}
+ .angle-control .entry{padding:0 6px;font-size:14px}
+ .chart .segment button{padding-inline:7px}.chart .segment{gap:0}
+}
+@media(max-width:380px){
+ .legend{gap:9px;left:10px}.legend span{gap:3px}.legend i{width:10px}
+ .chart .title>.icon{display:none}.chart .segment button{padding-inline:5px}
+ .player{padding-inline:8px;gap:7px}.transport{gap:0}
+}
+@media(max-height:500px) and (orientation:landscape){
+ body.focus .player{height:58px}body.focus .hint,body.focus .scale{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol viewBox="0 0 24 24" id="BookOpen"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol viewBox="0 0 24 24" id="Download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="Layers"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+<symbol viewBox="0 0 24 24" id="Maximize"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol viewBox="0 0 24 24" id="Minimize"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+<symbol viewBox="0 0 24 24" id="Hand"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+<symbol viewBox="0 0 24 24" id="StepBack"><path d="M13.971 4.285A2 2 0 0 1 17 6v12a2 2 0 0 1-3.029 1.715l-9.997-5.998a2 2 0 0 1-.003-3.432z"/><path d="M21 20V4"/></symbol>
+<symbol viewBox="0 0 24 24" id="Play"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+<symbol viewBox="0 0 24 24" id="Pause"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+<symbol viewBox="0 0 24 24" id="StepForward"><path d="M10.029 4.285A2 2 0 0 0 7 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z"/><path d="M3 4v16"/></symbol>
+<symbol viewBox="0 0 24 24" id="SlidersHorizontal"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+<symbol viewBox="0 0 24 24" id="RotateCcw"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol viewBox="0 0 24 24" id="RotateCw"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+<symbol viewBox="0 0 24 24" id="ChartSpline"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="Activity"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></symbol>
+<symbol viewBox="0 0 24 24" id="X"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</defs></svg>
+<header class="top">
+  <div class="wrapper">
+    <div class="brand">
+      <svg class="brandmark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs><linearGradient id="brand" x2=".8" y2="1"><stop stop-color="#467eff"/><stop offset="1" stop-color="#1d53e9"/></linearGradient></defs>
+        <rect x="0" y="0" width="40" height="40" rx="11" fill="url(#brand)"/>
+        <path d="M9 27 15 15 29 11 25 27" stroke="white" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        <path d="M9 27H25" stroke="#a4c4ff" stroke-width="2.5"/>
+        <g fill="#2c66f4" stroke="white" stroke-width="2.3"><circle cx="9" cy="27" r="2.7"/><circle cx="15" cy="15" r="2.7"/><circle cx="29" cy="11" r="2.7"/><circle cx="25" cy="27" r="2.7"/></g>
+      </svg>
+      <h1>曲柄摇杆机构</h1><span class="subtitle">运动学仿真</span>
+    </div>
+    <nav class="actions" aria-label="工具">
+      <button id="help" class="textbtn" aria-label="使用说明" title="使用说明"><svg class="icon"><use href="#BookOpen"/></svg><span>使用说明</span></button>
+      <button id="download" class="outline" aria-label="导出数据" title="导出一整圈的 CSV 数据"><svg class="icon"><use href="#Download"/></svg><span>导出数据</span></button>
+    </nav>
+  </div>
+</header>
+<main class="wrapper">
+  <section class="panel sim" aria-label="机构运动仿真">
+    <div class="field" id="stage">
+      <svg id="mechanism" role="img" aria-label="四杆机构。A、D 是固定铰点，拖动 B 点可以转动曲柄 AB，带动摇杆 CD 摆动。"></svg>
+      <div class="legend">
+        <span style="--tone:var(--a)"><i></i>曲柄</span>
+        <span style="--tone:var(--b)"><i></i>连杆</span>
+        <span style="--tone:var(--c)"><i></i>摇杆</span>
+        <span style="--tone:var(--d)"><i></i>机架</span>
+      </div>
+      <div class="overlay-tools">
+        <button class="tool" id="layers" aria-label="显示选项" title="显示选项" aria-expanded="false" aria-controls="options"><svg class="icon"><use href="#Layers"/></svg></button>
+        <button class="tool" id="expand" title="放大视图" aria-label="放大视图"><svg class="icon"><use href="#Maximize"/></svg></button>
+        <div id="options" hidden>
+          <label>铰点标注<input id="labels" type="checkbox" checked></label>
+          <label>运动轨迹<input id="tracks" type="checkbox" checked></label>
+          <label>极限位置<input id="limits" type="checkbox" checked></label>
+          <label>连杆中点轨迹<input id="midpoint" type="checkbox"></label>
+        </div>
+      </div>
+      <div class="hint"><svg class="icon"><use href="#Hand"/></svg><span id="hintText">拖动 B 点可转动曲柄</span></div>
+      <div class="scale"><span id="scaleValue"></span><i id="ruler"></i></div>
+    </div>
+    <div class="player">
+      <div class="transport">
+        <button id="prev" aria-label="后退一度" title="后退 1°（←）"><svg class="icon"><use href="#StepBack"/></svg></button>
+        <button id="play" aria-label="播放" title="播放（空格）"><svg class="icon play-icon"><use href="#Play"/></svg></button>
+        <button id="next" aria-label="前进一度" title="前进 1°（→）"><svg class="icon"><use href="#StepForward"/></svg></button>
+      </div>
+      <div class="divider"></div>
+      <div class="angle-control">
+        <label for="theta">曲柄转角</label>
+        <input id="theta" type="range" min="0" max="360" step=".1" aria-label="曲柄转角（度）">
+        <label class="entry" id="angleEntry"><input id="angle" type="number" min="0" max="360" step=".1" inputmode="decimal" aria-label="曲柄转角数值（度）">°</label>
+      </div>
+    </div>
+  </section>
+  <section class="panel parameters">
+    <div class="section-heading">
+      <div class="title"><svg class="icon"><use href="#SlidersHorizontal"/></svg><h2>机构参数</h2></div>
+      <button id="reset" title="恢复默认参数和视图"><svg class="icon"><use href="#RotateCcw"/></svg>重置</button>
+    </div>
+    <div id="fields"></div>
+    <div id="speedGroup"></div>
+    <div class="dir">
+      <span>旋转方向</span>
+      <div class="segment" role="group" aria-label="曲柄旋转方向">
+        <button id="ccw" aria-pressed="true"><svg class="icon"><use href="#RotateCcw"/></svg>逆时针</button>
+        <button id="cw" aria-pressed="false"><svg class="icon"><use href="#RotateCw"/></svg>顺时针</button>
+      </div>
+    </div>
+  </section>
+  <section class="panel chart">
+    <div class="section-heading">
+      <div class="title"><svg class="icon"><use href="#ChartSpline"/></svg><h2>运动曲线</h2></div>
+      <div class="segment" role="group" aria-label="选择纵轴">
+        <button data-plot="phi" aria-pressed="true">摇杆角度</button>
+        <button data-plot="omega" aria-pressed="false">角速度</button>
+        <button data-plot="gamma" aria-pressed="false">传动角</button>
+      </div>
+    </div>
+    <div id="plot" title="在曲线上拖动，调整曲柄转角">
+      <svg id="curve" role="img" aria-label="随曲柄转角变化的运动曲线"></svg>
+    </div>
+  </section>
+  <section class="panel results">
+    <div class="section-heading">
+      <div class="title"><svg class="icon"><use href="#Activity"/></svg><h2>实时数据</h2></div>
+      <span class="status" id="status" role="status">已暂停</span>
+    </div>
+    <dl>
+      <div class="readout"><dt>摇杆角度</dt><dd id="phi"></dd></div>
+      <div class="readout"><dt>摇杆角速度</dt><dd id="omega"></dd></div>
+      <div class="readout"><dt>传动角</dt><dd id="gamma"></dd></div>
+      <div class="readout"><dt>摇杆摆幅</dt><dd id="swing"></dd></div>
+    </dl>
+  </section>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="section-heading">
+    <div class="title"><svg class="icon"><use href="#BookOpen"/></svg><h2 id="guideTitle">使用说明</h2></div>
+    <button class="tool" id="close" aria-label="关闭"><svg class="icon"><use href="#X"/></svg></button>
+  </div>
+  <h3>转动曲柄</h3>
+  <p>点播放或按 <kbd>空格</kbd>。拖动蓝色曲柄的 B 点、角度滑块或运动曲线可暂停并定位。按 <kbd>←</kbd> 后退 1°，按 <kbd>→</kbd> 沿设定方向前进 1°。</p>
+  <h3>改变杆长</h3>
+  <p>A 和 D 是固定铰点。调整各杆长度时，其他滑块的范围会随之变化，保证曲柄能连续转动一整圈。也可直接输入整数毫米，按回车确认。视图按整圈运动范围自动缩放。</p>
+  <h3>观察摇杆</h3>
+  <p>曲柄角取 A 到 B 的方向，摇杆角取 D 到 C 的方向，均以水平向右为 0°，逆时针为正。橙色扇形表示摇杆两极限位置之间的摆幅。点图层按钮可切换轨迹和标注。</p>
+  <h3>读曲线和数据</h3>
+  <p>横轴是曲柄转角。摇杆角速度由设定转速计算，暂停时保留该位置的理论值。传动角取连杆与摇杆之间不超过 90° 的夹角。导出数据会按曲柄转角每 1° 采样，生成一整圈的 CSV 文件。</p>
+  <p style="margin-top:12px">模型采用理想刚性杆和无间隙铰链，忽略摩擦、受力与杆件碰撞。</p>
+</dialog>
+<div id="notice" hidden role="status"></div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const RAD = Math.PI / 180;
+const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+const acos = v => Math.acos(clamp(v, -1, 1));
+const wrap = t => (t % 360 + 360) % 360;
+const fixed = n => (Math.abs(n) < 0.05 ? 0 : n).toFixed(1);
+const keys = ['a','b','c','d'];
+const fields = {
+  a:['曲柄','AB',10,100], b:['连杆','BC',40,300],
+  c:['摇杆','CD',30,240], d:['机架','AD',60,320], rpm:['曲柄转速','',1,60]
+};
+const initial = {a:40,b:140,c:90,d:170,theta:60,rpm:12,dir:1,metric:'phi'};
+let s={...initial}, running=false, frame, previousTime;
+let geometry, graph, poses=[], extrema, dragging=null, toastTimer;
+const svg=$('mechanism'), curve=$('curve');
+const diagramOptions=['labels','tracks','limits','midpoint'];
+
+// A=(0,0), D=(d,0). C is the counterclockwise intersection from BD.
+function solve(theta) {
+  const {a,b,c,d,rpm,dir}=s, t=theta*RAD;
+  const x=a*Math.cos(t), y=a*Math.sin(t), u=d-x, v=-y;
+  const l=Math.hypot(u,v), p=(b*b-c*c+l*l)/(2*l);
+  const h=Math.sqrt(Math.max(0,b*b-p*p));
+  const X=x+(p*u-h*v)/l, Y=y+(p*v+h*u)/l;
+  // Differentiate |C-B|²=b². Both input and output angular speeds use °/s.
+  const dx=X-x, dy=Y-y;
+  const ratio=(x*dy-y*dx)/((X-d)*dy-Y*dx);
+  const phi=Math.atan2(Y,X-d)/RAD;
+  const gamma=acos(Math.abs((b*b+c*c-l*l)/(2*b*c)))/RAD;
+  return {x,y,X,Y,phi,omega:ratio*rpm*6*dir,gamma};
+}
+function motionRange() {
+  const {a,b,c,d}=s;
+  // At the two limits the crank and coupler are collinear, AC=b±a.
+  const angle=r=>acos((r*r-d*d-c*c)/(2*c*d));
+  const min=angle(b+a), max=angle(b-a);
+  return {min,max,swing:(max-min)/RAD};
+}
+function bounds(key) {
+  const [,,low,high]=fields[key];
+  if(key==='rpm')return [low,high];
+  // Strict triangle inequalities for |BD| in [d−a,d+a]. Avoid collinear toggles.
+  const {a,b,c,d}=s;
+  if(key==='a')return [low,Math.min(high,b+c-d-1,d-Math.abs(b-c)-1)];
+  const [i,j]=['b','c','d'].filter(k=>k!==key).map(k=>s[k]);
+  return [Math.max(low,a+Math.abs(i-j)+1), Math.min(high,i+j-a-1)];
+}
+function setRange(el,value){
+  el.value=value;
+  const pct=(el.valueAsNumber-Number(el.min))/(Number(el.max)-Number(el.min)||1)*100;
+  el.style.setProperty('--fill',pct+'%');
+}
+function notify(text){
+  clearTimeout(toastTimer);
+  $('notice').textContent=text;
+  $('notice').hidden=false;
+  toastTimer=setTimeout(()=>$('notice').hidden=true,3000);
+}
+function initInputs(){
+  for(const [key,[name,span]] of Object.entries(fields)){
+    const isSpeed=key==='rpm',unit=isSpeed?'rpm':'mm';
+    const node=document.createElement('div');
+    node.className='param';
+    node.style.setProperty('--tone',isSpeed?'var(--blue)':`var(--${key})`);
+    node.innerHTML=`<div class="field-head"><label class="name" for="range-${key}">${isSpeed?'':'<i></i>'}${name} <small>${span}</small></label>
+      <label class="entry"><input id="number-${key}" type="number" inputmode="numeric" step="1" aria-label="${name}数值（${unit}）"><span>${unit}</span></label>
+    </div><input type="range" id="range-${key}" step="1" aria-label="${name}（${unit}）">`;
+    $(isSpeed?'speedGroup':'fields').append(node);
+    const slider=$('range-'+key), number=$('number-'+key);
+    function update(v){
+      const [min,max]=bounds(key);
+      const next=Number.isFinite(v)?clamp(Math.round(v),min,max):s[key];
+      if(next!==v)notify(`${name}可设为 ${min}–${max} ${unit} 的整数，当前为 ${next} ${unit}`);
+      number.value=next;
+      if(next===s[key])return;
+      s[key]=next;
+      syncInputs();
+      refresh(!isSpeed);
+    }
+    slider.addEventListener('input',()=>update(slider.valueAsNumber));
+    number.addEventListener('change',()=>update(number.valueAsNumber));
+    number.addEventListener('blur',()=>{number.value=s[key]});
+  }
+  for(const el of document.querySelectorAll('input[type=number]')){
+    el.addEventListener('focus',()=>el.select());
+    el.addEventListener('keydown',event=>{
+      if(event.key==='Enter')el.blur();
+      if(event.key==='Escape'){
+        el.value=el===$('angle')?fixed(s.theta):s[el.id.slice(7)];
+        el.blur();event.stopPropagation();
+      }
+    });
+  }
+}
+function syncInputs(){
+  for(const [key,[name]] of Object.entries(fields)){
+    const [min,max]=bounds(key), slider=$('range-'+key), num=$('number-'+key);
+    slider.min=num.min=min;
+    slider.max=num.max=max;
+    num.value=s[key]; setRange(slider,s[key]);
+    slider.title=num.title=`${name} · ${min}–${max} ${key==='rpm'?'rpm':'mm'}`;
+  }
+  $('cw').setAttribute('aria-pressed',s.dir<0);
+  $('ccw').setAttribute('aria-pressed',s.dir>0);
+  for(const btn of document.querySelectorAll('[data-plot]')){
+    btn.setAttribute('aria-pressed',btn.dataset.plot===s.metric);
+  }
+}
+const metal = {
+  a:['#1b48cc','#3369f8','#649aff','#8bb4ff','#193eb6'],
+  b:['#06796f','#0eb69e','#43d4bc','#7ce5d1','#087a6a'],
+  c:['#da630c','#fa8b1d','#ffb455','#ffca77','#c65b11'],
+  d:['#51617a','#73849d','#9cacc2','#bfccdb','#465873']
+};
+function gradient(id,colors,dir='x1="0" y1="0" x2="0" y2="1"'){
+  return `<linearGradient id="${id}" ${dir}>${colors.map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+}
+function definitions(){
+  return `<defs>
+   ${Object.entries(metal).map(([k,[edge,face,light,shine,dark]])=>
+    gradient('face-'+k,[[0,light],[.06,shine],[.14,light],[.62,face],[.87,face],[1,edge]])+
+    gradient('slot-'+k,[[0,dark],[.3,edge],[1,face]])).join('')}
+   ${gradient('plate',[[0,'#a5b4c9'],[.65,'#dce4f0'],[1,'#abbcd1']])}
+   ${gradient('washer',[[0,'#fdfefe'],[.32,'#d8e1ef'],[.66,'#8b9bb2'],[1,'#f4f8ff']],'x1=".18" y1="0" x2=".86" y2="1"')}
+   ${gradient('cap',[[0,'#ffffff'],[.45,'#f8fbff'],[1,'#c4cfdf']],'x1=".1" y1=".1" x2=".75" y2="1"')}
+   <filter id="cast" x="-40%" y="-60%" width="190%" height="250%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#1a3559" flood-opacity=".18"/></filter>
+   <pattern id="hatching" patternUnits="userSpaceOnUse" width="7" height="8"><path d="M-1 1 1-1 M0 7 7 0 M6 8 8 6" fill="none" stroke="#8697ad" stroke-width="1.2"/></pattern>
+   <g id="joint">
+    <circle cy=".07" r=".935" fill="#1f3350" opacity=".38"/>
+    <circle r=".93" fill="url(#washer)" stroke="#435670" stroke-width=".058"/>
+    <circle r=".74" fill="url(#cap)" stroke="#798ba3" stroke-width=".058"/>
+    <path d="M-.323 -.185 0 -.373 .323 -.185 .323 .185 0 .373 -.323 .185Z" fill="#344661"/>
+    <path d="M-.323 -.185 0 -.373 .323 -.185 .323 .03 0 -.148 -.323 .03Z" fill="#1c2e47"/>
+   </g>
+  </defs>`;
+}
+// A constant-width link web with round bearing bosses and a recessed slot.
+function link(k,L,r){
+  const [edge]=metal[k];
+  const radius=Math.min(r,L*.4), depth=radius*.72;
+  const inset=Math.min(radius*1.52,L*.45);
+  const x=radius*.68, y=radius*.734;
+  const shape=`M ${x} ${-y} Q ${inset*.77} ${-depth} ${inset} ${-depth} H ${L-inset}
+    Q ${L-inset*.77} ${-depth} ${L-x} ${-y} A ${radius} ${radius} 0 1 1 ${L-x} ${y}
+    Q ${L-inset*.77} ${depth} ${L-inset} ${depth} H ${inset}
+    Q ${inset*.77} ${depth} ${x} ${y} A ${radius} ${radius} 0 1 1 ${x} ${-y} Z`;
+  const start=radius*1.26, span=L-2*start, h=radius*.45;
+  return `<g id="rod-${k}">
+    <path d="${shape}" fill="${edge}" stroke="${edge}" stroke-width="1.2" transform="translate(0 1.6)"/>
+    <path d="${shape}" fill="url(#face-${k})" stroke="${edge}" stroke-width="1.15"/>
+    ${span>h*1.4?`<rect x="${start}" y="${1.3-h/2}" width="${span}" height="${h}" rx="${h/2}" fill="white" opacity=".38"/>
+    <rect x="${start}" y="${-h/2}" width="${span}" height="${h}" rx="${h/2}" fill="url(#slot-${k})" opacity=".86"/>`:''}
+  </g>`;
+}
+function stand(x,y,r){
+  return `<g transform="translate(${x} ${y})">
+    <path d="M${-1.65*r} ${1.59*r} L${-.82*r} ${-.46*r} Q0 ${-1.84*r} ${.82*r} ${-.46*r} L${1.65*r} ${1.59*r}Z" fill="url(#plate)" stroke="#6b7f99" stroke-width="1.5"/>
+    <rect x="${-1.85*r}" y="${1.53*r}" width="${3.7*r}" height="${.42*r}" fill="url(#hatching)"/>
+    <rect x="${-1.88*r}" y="${1.4*r}" width="${3.76*r}" height="${.21*r}" rx="1.5" fill="#536782"/>
+  </g>`;
+}
+function polar(x,y,r,t){return [x+r*Math.cos(t),y-r*Math.sin(t)]}
+function arc(x,y,r,from,to){
+  return `M${polar(x,y,r,from)} A${r} ${r} 0 ${Math.abs(to-from)>Math.PI?1:0} ${to>from?0:1} ${polar(x,y,r,to)}`;
+}
+function buildScene(){
+  const W=svg.clientWidth,H=svg.clientHeight;
+  if(!W||!H)return;
+  const {a,b,c,d,dir}=s, {min,max}=extrema;
+  const left=Math.min(-a,d+c*Math.cos(max)),right=Math.max(d,d+c*Math.cos(min));
+  const top=Math.max(a,c*Math.sin(clamp(Math.PI/2,min,max)));
+  const mobile=W<555, short=H<240;
+  const padX=mobile?34:56, padTop=short?31:mobile?66:53, padBottom=short?23:mobile?55:31;
+  const scale=Math.max(.1,Math.min((W-padX*2)/(right-left),(H-padTop-padBottom)/(top+a)));
+  const ax=(W-scale*(right+left))/2, ay=padTop+(H-padBottom-padTop+scale*(top-a))/2;
+  const dx=ax+d*scale, rad=a*scale, swing=c*scale;
+  const r=Math.min(clamp(scale*7.7, mobile?11.4:14, mobile?15:26),rad*.39);
+  const pin=Math.max(3,r*.79);
+  const labelSize=mobile?14:clamp(15*W/800,15,18);
+  geometry={W,H,scale,ax,ay,dx,r,rad,pin,labelSize};
+  const path=arc(dx,ay,swing,min,max);
+  const [lx,ly]=polar(dx,ay,swing,min), [hx,hy]=polar(dx,ay,swing,max);
+  const showTrack=$('tracks').checked, limits=$('limits').checked, midpoint=$('midpoint').checked;
+  const arrowT=dir>0?3.58:2.7, arrowR=rad, tip=polar(ax,ay,arrowR,arrowT);
+  const arrowSize=clamp(rad*.13,6,12);
+  const names=midpoint?['A','B','C','D','M']:['A','B','C','D'];
+  const midline=midpoint?poses.map(p=>[ax+(p.x+p.X)*scale/2,ay-(p.y+p.Y)*scale/2].join(',')).join(' '):'';
+  svg.innerHTML=definitions()+`
+  <g pointer-events="none">
+    ${limits?`<path d="${path} L${dx} ${ay} Z" fill="#ffab42" fill-opacity=".095"/>
+    <path d="M${lx} ${ly} L${dx} ${ay} L${hx} ${hy}" fill="none" stroke="#f4a348" stroke-width="1.5" stroke-dasharray="5 5"/>`:''}
+    ${showTrack?`<circle cx="${ax}" cy="${ay}" r="${rad}" fill="#477cf8" fill-opacity=".04" stroke="#6895fa" stroke-width="1.55" stroke-dasharray="6 5"/>
+    <path d="${path}" stroke="#f59b3b" stroke-width="1.9" stroke-dasharray="6 5" fill="none"/>
+    <path d="${arc(ax,ay,arrowR,arrowT-dir*.92,arrowT)}" stroke="#336bfa" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M.4 0 -1 -.56 -1 .56 Z" transform="translate(${tip}) rotate(${-arrowT/RAD-dir*90}) scale(${arrowSize})" fill="#336bfa"/>`:''}
+    ${limits?`<g fill="#fff" stroke="#f29b39" stroke-width="1.8"><circle cx="${lx}" cy="${ly}" r="3.5"/><circle cx="${hx}" cy="${hy}" r="3.5"/></g>`:''}
+    ${midpoint?`<polyline points="${midline}" fill="#12b39d" fill-opacity=".06" stroke="#0caa92" stroke-width="1.6" stroke-dasharray="4 4"/>`:''}
+    <g transform="translate(${ax} ${ay})">${link('d',d*scale,r*.75)}</g>
+    ${stand(ax,ay,r)}${stand(dx,ay,r)}
+    <g filter="url(#cast)">
+      ${link('c',swing,r)}${link('a',rad,r)}${link('b',b*scale,r*.94)}
+    </g>
+    ${['A','B','C','D'].map(k=>`<use id="pin-${k}" href="#joint"/>`).join('')}
+    ${midpoint?'<circle id="pin-M" fill="#fff" stroke="#04776b" stroke-width="2" r="4.5"/>':''}
+    <g font-weight="650" font-size="${labelSize}" text-anchor="middle" fill="#24334c" stroke="#fafdff" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke" font-family="Arial, sans-serif">
+      ${$('labels').checked?names.map(k=>`<text id="tag-${k}" dy=".35em">${k}</text>`).join(''):''}
+    </g>
+  </g>
+  ${showTrack?`<circle id="orbit" cx="${ax}" cy="${ay}" r="${rad}" fill="none" stroke="transparent" stroke-width="29" style="cursor:grab;touch-action:none"/>`:''}
+  <line id="crank-hit" x1="${ax}" y1="${ay}" stroke="transparent" stroke-width="${Math.max(32,r*1.75)}" style="cursor:grab;touch-action:none"/>
+  <circle id="handle" fill="transparent" r="${Math.max(22,r*1.12)}" style="cursor:grab;touch-action:none"/>`;
+  for(const id of ['handle','crank-hit','orbit'])$(id)?.addEventListener('pointerdown',startDrag);
+  const bar=[1,2,5,10,20,25,50,100,200,500].filter(n=>n*scale<=(mobile?66:92)).pop()||1;
+  $('ruler').style.width=bar*scale+'px'; $('scaleValue').textContent=bar+' mm';
+  $('hintText').textContent=$('labels').checked?'拖动 B 点可转动曲柄':'拖动蓝色曲柄可调整角度';
+}
+function moveLink(k,from,to){
+  const t=Math.atan2(to[1]-from[1],to[0]-from[0])/RAD;
+  $('rod-'+k).setAttribute('transform',`translate(${from}) rotate(${t})`);
+}
+function positionTags(points){
+  const {r,W,H,labelSize:f}=geometry;
+  const {A,B,C,D}=points;
+  const segments=[[A,B],[B,C],[C,D],[D,A]];
+  const slots={A:[Math.PI,3.9,4.65,5.72,2.75,2.15],D:[0,5.62,4.75,3.92,.38,1],
+    B:[4.08,4.72,3.35,5.43,2.36,1.57,.75,0],C:[5.56,4.71,6.08,4,3.15,.79,1.57,2.3],M:[4.71,1.57,4.1,5.35,2.15,1]};
+  const labels=[];
+  for(const [k,[x,y]] of Object.entries(points)){
+    const dist=k==='M'?r*.8+f*.8:r+f*(W<555?.95:1.13);
+    let best=Infinity,chosen;
+    for(const [i,t] of slots[k].entries()){
+      const X=x+dist*Math.cos(t),Y=y+dist*Math.sin(t);
+      let cost=i;
+      if(X<f*.66||X>W-f*.66||Y<12||Y>H-11||Y<49&&(X>W-103||X<Math.min(W-100,330)))cost+=200;
+      if(Y>H-35&&(X<170||X>W-110))cost+=80;
+      for(const [[x1,y1],[x2,y2]] of segments){
+        const dx=x2-x1,dy=y2-y1;
+        const frac=clamp(((X-x1)*dx+(Y-y1)*dy)/(dx*dx+dy*dy),0,1);
+        const sep=Math.hypot(x1+frac*dx-X,y1+frac*dy-Y);
+        cost+=Math.max(0,r*.84+.65*f-sep)*5;
+      }
+      for(const q of [A,D]){
+        if(Y>q[1]+.68*r&&Y<q[1]+2*r+.46*f&&Math.abs(X-q[0])<r*1.8+f*.38)cost+=70;
+      }
+      for(const [u,v] of labels)if(Math.hypot(X-u,Y-v)<1.4*f)cost+=100;
+      if(cost<best){best=cost;chosen=[X,Y]}
+      if(cost===0)break;
+    }
+    labels.push(chosen);
+    $('tag-'+k).setAttribute('transform',`translate(${chosen})`);
+  }
+}
+function drawPose(p){
+  if(!geometry)return;
+  const {scale,ax,ay,dx,pin}=geometry;
+  const A=[ax,ay],B=[ax+p.x*scale,ay-p.y*scale],C=[ax+p.X*scale,ay-p.Y*scale],D=[dx,ay];
+  const points={A,B,C,D};
+  moveLink('a',A,B);moveLink('b',B,C);moveLink('c',D,C);
+  for(const k of Object.keys(points))$('pin-'+k).setAttribute('transform',`translate(${points[k]}) scale(${pin})`);
+  if($('midpoint').checked){
+    points.M=[(B[0]+C[0])/2,(B[1]+C[1])/2];
+    $('pin-M').setAttribute('transform',`translate(${points.M})`);
+  }
+  if($('labels').checked)positionTags(points);
+  $('handle').setAttribute('cx',B[0]);$('handle').setAttribute('cy',B[1]);
+  $('crank-hit').setAttribute('x2',B[0]);$('crank-hit').setAttribute('y2',B[1]);
+}
+const metrics={phi:'摇杆角度',omega:'摇杆角速度',gamma:'传动角'};
+function drawChart(){
+  const W=curve.clientWidth,H=curve.clientHeight;
+  if(!W||!H)return;
+  const metric=s.metric, speed=metric==='omega', unit=speed?'°/s':'°', narrow=W<480;
+  const values=poses.map(p=>p[metric]);
+  const lo=Math.min(...values),hi=Math.max(...values);
+  const target=(hi-lo)/((H<170)?3.4:4.5);
+  const pow=10**Math.floor(Math.log10(target));
+  const step=[1,1.5,2,2.5,3,4,5,6,8,10].find(n=>n*pow>=target)*pow;
+  const lower=Math.floor(lo/step)*step,upper=Math.ceil(hi/step)*step;
+  const longest=Math.max(...Array.from({length:Math.round((upper-lower)/step)+1},(_,i)=>String(+(lower+i*step).toFixed(2)).length));
+  const labelPad=longest*(narrow?6.6:7.2)+(speed?30:21);
+  const x0=Math.max(labelPad,speed?(narrow?52:61):(narrow?38:44)),x1=W-(narrow?16:26),y0=13,y1=H-26;
+  const x=t=>x0+(x1-x0)*t/360, y=v=>y1-(v-lower)/(upper-lower)*(y1-y0);
+  graph={x0,x1,y0,y1,x,y,unit};
+  const line=values.map((v,i)=>x(i*.5).toFixed(2)+' '+y(v).toFixed(2)).join(' L');
+  let ticks='';
+  const gap=narrow?90:60;
+  for(let deg=0;deg<=360;deg+=gap){
+    ticks+=`<line x1="${x(deg)}" x2="${x(deg)}" y1="${y0}" y2="${y1}" stroke="#e9eef6" stroke-dasharray="3 4"/>
+    <text text-anchor="middle" x="${x(deg)}" y="${y1+20}">${deg}°</text>`;
+  }
+  const count=Math.round((upper-lower)/step);
+  for(let i=0;i<=count;i++){
+    const val=lower+step*i;
+    ticks+=`<line x1="${x0}" x2="${x1}" y1="${y(val)}" y2="${y(val)}" stroke="${i===0||Math.abs(val)<1e-7?'#dce4f0':'#e9eef5'}"/>
+    <text text-anchor="end" x="${x0-10}" y="${y(val)+4}">${+val.toFixed(2)}${unit}</text>`;
+  }
+  curve.setAttribute('aria-label',`横轴为曲柄转角，纵轴为${metrics[metric]}，范围 ${fixed(lo)} 到 ${fixed(hi)} ${unit}。可用转角滑块定位。`);
+  curve.innerHTML=`<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#407aff" stop-opacity=".17"/><stop offset="1" stop-color="#407aff" stop-opacity=".012"/></linearGradient></defs>
+  <g fill="#687992" font-size="${narrow?11:12}">${ticks}</g>
+  <path d="M${line} L${x1} ${speed?y(0):y1} H${x0} Z" fill="url(#area)"/>
+  <path d="M${line}" fill="none" stroke="#316bf7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <line id="guideLine" y1="${y0}" y2="${y1}" stroke="#477eff" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <g id="point"><circle r="10" fill="#3977fa" opacity=".14"/><circle r="5.5" fill="#285ff0" stroke="white" stroke-width="2.5"/></g>
+  <g id="valueLabel"><rect height="23" rx="6" y="-11.5" fill="#245aea"/><text id="valueText" text-anchor="middle" dy=".35em" fill="white" font-size="12" font-weight="550"></text></g>`;
+}
+function render(){
+  const p=solve(s.theta);
+  drawPose(p);
+  if(graph){
+    const x=graph.x(s.theta),y=graph.y(p[s.metric]);
+    $('point').setAttribute('transform',`translate(${x} ${y})`);
+    $('guideLine').setAttribute('x1',x);$('guideLine').setAttribute('x2',x);
+    const label=fixed(p[s.metric])+graph.unit;
+    const w=label.length*7+13;
+    const field=$('valueLabel');
+    field.setAttribute('transform',`translate(${clamp(x,graph.x0+w/2,graph.x1-w/2)} ${y+(y<(graph.y0+graph.y1)/2?25:-25)})`);
+    field.firstElementChild.setAttribute('width',w);
+    field.firstElementChild.setAttribute('x',-w/2);
+    $('valueText').textContent=label;
+  }
+  setRange($('theta'),fixed(s.theta));
+  if(document.activeElement!==$('angle'))$('angle').value=fixed(s.theta);
+  for(const key in metrics){
+    const val=fixed(p[key])+(key==='omega'?' °/s':'°');
+    if($(key).textContent!==val)$(key).textContent=val;
+  }
+}
+function refresh(rebuildScene=true){
+  extrema=motionRange();
+  poses=Array.from({length:721},(_,i)=>solve(i/2));
+  $('swing').textContent=fixed(extrema.swing)+'°';
+  if(rebuildScene)buildScene();
+  drawChart();
+  render();
+}
+function tick(time){
+  if(!running)return;
+  if(previousTime!=null)s.theta=wrap(s.theta+(time-previousTime)*.006*s.rpm*s.dir);
+  previousTime=time;
+  render();
+  frame=requestAnimationFrame(tick);
+}
+function play(value){
+  if(running===value)return;
+  running=value;
+  const text=value?'暂停':'播放';
+  $('play').setAttribute('aria-label',text);$('play').title=text+'（空格）';
+  $('play').firstElementChild.classList.toggle('play-icon',!value);
+  $('play').querySelector('use').setAttribute('href',value?'#Pause':'#Play');
+  $('status').textContent=value?'运行中':'已暂停';
+  $('status').classList.toggle('running',value);
+  if(value){
+    previousTime=undefined;
+    frame=requestAnimationFrame(tick);
+  }else cancelAnimationFrame(frame);
+}
+function seek(t){
+  play(false);
+  s.theta=clamp(t,0,360);render();
+}
+function step(n){
+  const next=Number(fixed(s.theta))+n*s.dir;
+  seek(next<0||next>360?wrap(next):next);
+}
+function pointAngle(e){
+  const {left,top}=svg.getBoundingClientRect();
+  const x=e.clientX-left-geometry.ax,y=geometry.ay-e.clientY+top;
+  return Math.hypot(x,y)<4?null:Math.atan2(y,x)/RAD;
+}
+function startDrag(e){
+  if(e.button!==0||dragging)return;
+  e.preventDefault();play(false);
+  svg.setPointerCapture(e.pointerId);
+  const t=pointAngle(e);
+  const handle=e.currentTarget.id==='handle';
+  dragging={id:e.pointerId,source:svg,offset:handle&&t!==null?s.theta-t:0};
+  if(!handle&&t!==null)seek(wrap(t));
+  svg.style.cursor='grabbing';
+}
+function chartSeek(e){
+  const x=e.clientX-curve.getBoundingClientRect().left;
+  seek(Math.round((x-graph.x0)/(graph.x1-graph.x0)*3600)/10);
+}
+curve.addEventListener('pointerdown',e=>{
+  if(e.button!==0||dragging)return;
+  e.preventDefault();curve.setPointerCapture(e.pointerId);
+  dragging={id:e.pointerId,source:curve};
+  $('plot').classList.add('inspect');
+  chartSeek(e);
+});
+for(const el of [svg,curve]){
+  el.addEventListener('pointermove',e=>{
+    if(dragging?.id!==e.pointerId||dragging.source!==el)return;
+    if(el===curve)chartSeek(e);
+    else{
+      const t=pointAngle(e);
+      if(t!==null)seek(wrap(t+dragging.offset));
+    }
+  });
+  for(const event of ['pointerup','pointercancel','lostpointercapture']){
+    el.addEventListener(event,e=>{
+      if(dragging?.id===e.pointerId){dragging=null;svg.style.cursor='';$('plot').classList.remove('inspect')}
+    });
+  }
+}
+$('play').onclick=()=>play(!running);
+$('prev').onclick=()=>step(-1);
+$('next').onclick=()=>step(1);
+$('theta').onpointerdown=()=>play(false);
+$('theta').oninput=e=>seek(e.target.valueAsNumber);
+$('angle').onfocus=()=>play(false);
+$('angle').onchange=e=>{
+  const t=e.target.valueAsNumber;
+  if(Number.isFinite(t))seek(Math.round(t*10)/10);
+};
+$('angle').onblur=e=>e.target.value=fixed(s.theta);
+for(const id of ['cw','ccw'])$(id).onclick=()=>{
+  s.dir=id==='cw'?-1:1;
+  syncInputs();refresh();
+};
+for(const btn of document.querySelectorAll('[data-plot]')){
+  btn.onclick=()=>{s.metric=btn.dataset.plot;syncInputs();drawChart();render()};
+}
+function options(open){
+  $('options').hidden=!open;
+  $('layers').setAttribute('aria-expanded',open);
+}
+$('layers').onclick=()=>options($('options').hidden);
+for(const id of diagramOptions)$(id).onchange=()=>{buildScene();render()};
+document.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('#options,#layers'))options(false);
+});
+function expand(value){
+  options(false);
+  document.body.classList.toggle('focus',value);
+  $('expand').title=value?'退出放大（Esc）':'放大视图';
+  $('expand').setAttribute('aria-label',$('expand').title);
+  $('expand').querySelector('use').setAttribute('href',value?'#Minimize':'#Maximize');
+  for (const panel of document.querySelectorAll('.top,.parameters,.chart,.results'))panel.inert=value;
+  buildScene();render();
+}
+$('expand').onclick=()=>expand(!document.body.classList.contains('focus'));
+$('reset').onclick=()=>{
+  play(false);s={...initial};
+  for(const key of diagramOptions)$(key).checked=key!=='midpoint';
+  syncInputs();refresh();$('notice').hidden=true;
+};
+$('help').onclick=()=>{play(false);$('guide').showModal()};
+$('close').onclick=()=>$('guide').close();
+$('guide').addEventListener('click',e=>{
+  if(e.target!==$('guide'))return;
+  const r=$('guide').getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('guide').close();
+});
+document.addEventListener('keydown',e=>{
+  if($('guide').open||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key==='Escape'){
+    if(!$('options').hidden){options(false);$('layers').focus()}
+    else if(document.body.classList.contains('focus'))expand(false);
+    return;
+  }
+  if(e.target.matches('input'))return;
+  if(e.code==='Space'&&!e.target.closest('button')){
+    e.preventDefault();if(!e.repeat)play(!running);
+  }
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    e.preventDefault();step(e.key==='ArrowLeft'?-1:1);
+  }
+});
+document.addEventListener('visibilitychange',()=>{previousTime=undefined});
+$('download').onclick=()=>{
+  const rows=[['曲柄转角 (°)','摇杆角度 (°)','摇杆角速度 (°/s)','传动角 (°)','B_x (mm)','B_y (mm)','C_x (mm)','C_y (mm)','AB (mm)','BC (mm)','CD (mm)','AD (mm)','曲柄转速 (rpm，逆时针为正)']];
+  for(let t=0;t<=360;t++){
+    const {x,y,X,Y,phi,omega,gamma}=solve(t);
+    rows.push([t,...[phi,omega,gamma,x,y,X,Y].map(n=>+n.toFixed(6)),s.a,s.b,s.c,s.d,s.dir*s.rpm]);
+  }
+  const csv=rows.map(row=>row.join(',')).join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));
+  a.download=`曲柄摇杆_${s.a}-${s.b}-${s.c}-${s.d}_${s.rpm}rpm_${s.dir>0?'逆':'顺'}时针.csv`;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+initInputs();syncInputs();refresh();
+const resize=new ResizeObserver(()=>{buildScene();drawChart();render()});
+resize.observe($('stage'));resize.observe($('plot'));
+})();
+</script>
+<!-- Lucide
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+</body></html>
