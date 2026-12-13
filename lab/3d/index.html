@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="机械结构">
+<title>机械结构 · 3D 示教室</title>
+<link rel="icon" href="../icon.png"><link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="room.css">
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="#planet"><span id="brandMark"></span>机械结构<span class="tag">3D 示教室</span></a>
+<div class="row"><button data-i="help" id="help">操作说明</button><button data-i="expand" id="big">课堂投影</button></div></div></header>
+<main class="wrap">
+<nav id="rail" aria-label="选择课程"></nav>
+<div class="layout">
+<section class="viewer">
+ <div id="stage">
+  <canvas id="screen" aria-label="可拖动旋转视角的三维机械模型"></canvas>
+  <div class="tools">
+   <div class="row"><button id="explode" data-i="layers" aria-pressed="false">拆开</button><button data-i="hand" id="manualDrive" aria-pressed="false">手动</button><button id="ortho" data-i="front">正视</button><button id="home" aria-label="复位视角" data-i="orbit"></button></div>
+   <div class="row"><button id="prev" aria-label="上一课" data-i="left"></button><button id="next" aria-label="下一课" data-i="right"></button></div>
+  </div>
+  <div id="stamp"></div>
+  <div id="readout"><span id="metric"></span><b id="value"></b></div>
+  <div id="guide"></div>
+  <div id="fallback" hidden><img alt="结构图" id="still"><p>当前无法启动 WebGL 2，显示本机的结构预览图。可换用支持三维图形的浏览器。</p></div>
+ </div>
+ <div id="transport">
+  <button id="play" aria-label="播放"></button>
+  <button id="reverse" data-i="reverse" aria-pressed="false" aria-label="反向演示"></button>
+  <input type="range" min="0" max="3600" step="1" value="0" aria-label="演示进度" id="phase">
+  <output id="percent"></output>
+  <select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+ </div>
+ <div id="steps" aria-label="观察位置"></div>
+</section>
+<section class="panel">
+ <div class="heading"><div id="topic"></div><h1 id="name"></h1><p id="task"></p></div>
+ <div><div class="between"><h2>传动路径</h2><button id="all">显示整体</button></div><div id="roles"></div>
+ <div id="desc"></div></div>
+ <div id="adjust"><h2 id="factor"></h2><div id="choose"></div></div>
+</section></div>
+<footer><span>机械结构示教模型 · 按教学比例简化</span><span>拖动旋转　双指缩放　点选零件</span></footer>
+</main>
+<dialog id="manual"><div class="between"><h2>操作说明</h2><button id="close" data-i="close" aria-label="关闭"></button></div>
+<p>从顶部选课，或用左右箭头切换。每节课用一台不同的装置。蓝色表示输入，金色表示中间传动，绿色表示输出。</p>
+<p>拖动模型改变视角。双指捏合或滚轮缩放。开启「手动」后在模型上左右拖动就能控制动作，关掉后可继续旋转视角。点选彩色零件或下方的名称，单独观察它的运动，再点一次查看整体。</p>
+<p>「拆开」暂停演示，按装配层次移开各部件。可拖动进度或播放，观察各层原有的运动。复装后再判断实际接触关系。</p>
+<p>点进度条下方的观察位置，可以停在关键动作并切换到适合观察的视角。切换两档参数可对照结果。</p>
+<p>播放进度按展示循环设定。对于减速、分度等装置，输入转一圈后输出可能只转过一部分。</p>
+<p>键盘可用空格暂停，左右键逐步浏览，E 拆装，M 手动，R 复位视角，Esc 退出投影。演示模型省略了部分支承、壳体、密封和紧固件，未计算载荷或碰撞。</p></dialog>
+<script src="three.js"></script><script src="machines.js"></script><script src="room.js"></script>
+</body></html>

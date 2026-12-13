@@ -1,0 +1,3 @@
+export { Scene, Color, Vector2, Vector3, Group, OrthographicCamera, Mesh, CylinderGeometry, SphereGeometry, ExtrudeGeometry, Shape, Path, TubeGeometry, CatmullRomCurve3, TorusGeometry, PlaneGeometry, MeshStandardMaterial, ShadowMaterial, DoubleSide, WebGLRenderer, PMREMGenerator, DirectionalLight, HemisphereLight, PCFSoftShadowMap, SRGBColorSpace, Raycaster, Quaternion, Box3, Matrix4, ACESFilmicToneMapping, NeutralToneMapping } from 'three';
+export { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+export { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
