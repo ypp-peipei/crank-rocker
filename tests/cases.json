@@ -1,0 +1,4588 @@
+[
+  {
+    "id": 1,
+    "k": "约束数",
+    "patch": {
+      "kind": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 2,
+    "result": 2,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 1,
+    "k": "约束数",
+    "patch": {
+      "kind": 3
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 3,
+    "result": 3,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 2,
+    "k": "铰链数",
+    "patch": {
+      "form": 2
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 4,
+    "result": 4,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 2,
+    "k": "铰链数",
+    "patch": {
+      "form": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 4,
+    "result": 4,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 3,
+    "k": "自由度 F",
+    "patch": {
+      "drivers": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 1,
+    "result": 1,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 3,
+    "patch": {
+      "edges": "AA"
+    },
+    "u": 0.25,
+    "expected": "两个不同",
+    "result": "用两个不同的字母 A–L 表示一根杆，例如 AB BC CD"
+  },
+  {
+    "id": 4,
+    "k": "等效转动副",
+    "patch": {
+      "k": 3
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 2,
+    "result": 2,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 4,
+    "k": "等效转动副",
+    "patch": {
+      "k": 8
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 7,
+    "result": 7,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 5,
+    "k": "位移 mm",
+    "patch": {
+      "lock": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 18.32159566199232,
+    "result": 18.32159566199232,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 5,
+    "k": "局部自由度",
+    "patch": {
+      "lock": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 6,
+    "k": "实际自由度",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 1,
+    "result": 1,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 6,
+    "k": "实际自由度",
+    "patch": {
+      "z": 101
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": "不可装配",
+    "result": "不可装配",
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 6,
+    "k": "闭环残差 mm",
+    "patch": {
+      "z": 99
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 1,
+    "result": 1,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 7,
+    "k": "正确组自由度",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 8,
+    "k": "图解误差 mm/s",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 7.105427357601002e-15,
+    "error": 7.105427357601002e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 9,
+    "k": "正交残差",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 5.684341886080801e-13,
+    "error": 5.684341886080801e-13,
+    "tol": 0.000001
+  },
+  {
+    "id": 9,
+    "k": "C 速度 mm/s",
+    "patch": {
+      "rpm": -12
+    },
+    "u": 0.75,
+    "why": "",
+    "expected": 48.220056441503246,
+    "result": 48.220056441503246,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 10,
+    "k": "切向 mm/s²",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 10,
+    "k": "法向 mm/s²",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 63.16546816697189,
+    "result": 63.16546816697189,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 11,
+    "k": "闭合误差",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 7.105427357601002e-15,
+    "error": 7.105427357601002e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 12,
+    "k": "闭合误差",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 7.105427357601002e-15,
+    "error": 7.105427357601002e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 13,
+    "k": "科氏项 mm/s²",
+    "patch": {
+      "rpm": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 13,
+    "k": "科氏项 mm/s²",
+    "patch": {
+      "v": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 13,
+    "k": "科氏项 mm/s²",
+    "patch": {
+      "v": -25
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": -94.24777960769379,
+    "result": -94.24777960769379,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 14,
+    "k": "位置 1 误差",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 3.66205343881779e-15,
+    "error": 3.66205343881779e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 14,
+    "k": "位置 2 误差",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 14,
+    "k": "位置 3 误差",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 3.552713678800501e-15,
+    "error": 3.552713678800501e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 15,
+    "k": "力残差 N",
+    "patch": {
+      "fr": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 5.329070518200751e-15,
+    "error": 5.329070518200751e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 15,
+    "k": "矩残差 N·m",
+    "patch": {
+      "fr": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 4.547473508864641e-16,
+    "error": 4.547473508864641e-16,
+    "tol": 0.000001
+  },
+  {
+    "id": 16,
+    "k": "惯性力 N",
+    "patch": {
+      "mode": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 16,
+    "k": "惯性力偶 N·m",
+    "patch": {
+      "mode": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 16,
+    "k": "惯性力偶 N·m",
+    "patch": {
+      "mode": 2
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": -1.2,
+    "result": -1.2000000000000002,
+    "error": 2.220446049250313e-16,
+    "tol": 0.000001
+  },
+  {
+    "id": 17,
+    "k": "加速度 m/s²",
+    "patch": {
+      "angle": 21.80140948635181
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 17,
+    "k": "实际摩擦 N",
+    "patch": {
+      "angle": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 17,
+    "patch": {
+      "mu": 0.2
+    },
+    "u": 0.25,
+    "expected": "动摩擦",
+    "result": "动摩擦系数不能高于给定静摩擦系数"
+  },
+  {
+    "id": 18,
+    "k": "摩擦矩 N·m",
+    "patch": {
+      "mu": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 18,
+    "k": "摩擦矩 N·m",
+    "patch": {
+      "rpm": -12
+    },
+    "u": 0.75,
+    "why": "",
+    "expected": 1.71,
+    "result": 1.71,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 19,
+    "k": "下降力矩 N·m",
+    "patch": {
+      "lead": 14.074335088082275
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 19,
+    "k": "轴向位移 mm",
+    "patch": {
+      "off": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 20,
+    "k": "总效率 %",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 72,
+    "result": 71.99999999999999,
+    "error": 1.4210854715202004e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 20,
+    "k": "总效率 %",
+    "patch": {
+      "T": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": null,
+    "result": null,
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 21,
+    "k": "离心力 N",
+    "patch": {
+      "t2": 195
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 1.0957462050031184e-15,
+    "error": 1.0957462050031184e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 21,
+    "k": "离心力 N",
+    "patch": {
+      "rpm": 240
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 82.658971563369,
+    "result": 82.658971563369,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 22,
+    "k": "离心力 N",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 1.0957462050031184e-15,
+    "error": 1.0957462050031184e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 22,
+    "k": "力偶 N·m",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 2.2581654869692454,
+    "result": 2.258165486969245,
+    "error": 4.440892098500626e-16,
+    "tol": 0.000001
+  },
+  {
+    "id": 23,
+    "k": "合向量 kg·mm",
+    "patch": {
+      "m3": 1.1916666666666669,
+      "t3": 194.99999999999997,
+      "m4": 1.1916666666666669,
+      "t4": 14.999999999999982
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 1.3877787807814457e-14,
+    "error": 1.3877787807814457e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 23,
+    "k": "一阶矩 kg·mm²",
+    "patch": {
+      "m3": 1.1916666666666669,
+      "t3": 194.99999999999997,
+      "m4": 1.1916666666666669,
+      "t4": 14.999999999999982
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 5.8184394216732965e-12,
+    "error": 5.8184394216732965e-12,
+    "tol": 0.000001
+  },
+  {
+    "id": 23,
+    "patch": {
+      "za": 100
+    },
+    "u": 0.25,
+    "expected": "校正面重合",
+    "result": "校正面重合 · 不能独立校正力偶，请移动其中一面"
+  },
+  {
+    "id": 24,
+    "k": "转速 rpm",
+    "patch": {
+      "T": 8
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 30,
+    "result": 30,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 24,
+    "k": "净功 J",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 48.52433388230814,
+    "result": 48.52433388230814,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 25,
+    "k": "从动折算 kg·m²",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 1,
+    "result": 1,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 26,
+    "k": "净功 J",
+    "patch": {
+      "T": 23
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 6.283185307179586,
+    "result": 6.283185307179597,
+    "error": 1.0658141036401503e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 26,
+    "k": "盈亏功 J",
+    "patch": {
+      "amp2": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 18,
+    "result": 17.999885768322592,
+    "error": 0.00011423167740787221,
+    "tol": 0.0002
+  },
+  {
+    "id": 27,
+    "k": "总需求 kg·m²",
+    "patch": {
+      "load": 21
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": null,
+    "result": null,
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 27,
+    "k": "需增加 kg·m²",
+    "patch": {
+      "J": 24
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 27,
+    "k": "能量复核 J",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 18.89252132824094,
+    "result": 18.892521328240925,
+    "error": 1.4210854715202004e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 0
+    },
+    "u": 0,
+    "why": "",
+    "expected": 0,
+    "result": 1.4210854715202004e-14,
+    "error": 1.4210854715202004e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 0
+    },
+    "u": 0.1,
+    "why": "",
+    "expected": 0,
+    "result": 2.842170943040401e-14,
+    "error": 2.842170943040401e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 0
+    },
+    "u": 0.33,
+    "why": "",
+    "expected": 0,
+    "result": 2.842170943040401e-14,
+    "error": 2.842170943040401e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 0
+    },
+    "u": 0.5,
+    "why": "",
+    "expected": 0,
+    "result": 2.842170943040401e-14,
+    "error": 2.842170943040401e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 0
+    },
+    "u": 0.75,
+    "why": "",
+    "expected": 0,
+    "result": 2.842170943040401e-14,
+    "error": 2.842170943040401e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 0
+    },
+    "u": 1,
+    "why": "",
+    "expected": 0,
+    "result": 2.842170943040401e-14,
+    "error": 2.842170943040401e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 1
+    },
+    "u": 0,
+    "why": "",
+    "expected": 0,
+    "result": 1.4210854715202004e-14,
+    "error": 1.4210854715202004e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 1
+    },
+    "u": 0.1,
+    "why": "",
+    "expected": 0,
+    "result": 1.4210854715202004e-14,
+    "error": 1.4210854715202004e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 1
+    },
+    "u": 0.33,
+    "why": "",
+    "expected": 0,
+    "result": 5.684341886080802e-14,
+    "error": 5.684341886080802e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 1
+    },
+    "u": 0.5,
+    "why": "",
+    "expected": 0,
+    "result": 2.842170943040401e-14,
+    "error": 2.842170943040401e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 1
+    },
+    "u": 0.75,
+    "why": "",
+    "expected": 0,
+    "result": 1.4210854715202004e-14,
+    "error": 1.4210854715202004e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "k": "闭环误差 mm",
+    "patch": {
+      "branch": 1
+    },
+    "u": 1,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 28,
+    "patch": {
+      "d": 295
+    },
+    "u": 0.25,
+    "expected": "不可装配",
+    "result": "不可装配 · 最长杆须短于其余三杆之和，等长时只能排成直线"
+  },
+  {
+    "id": 29,
+    "k": "行程 mm",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 90,
+    "result": 90,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 29,
+    "k": "速度 mm/s",
+    "patch": {},
+    "u": 0,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 29,
+    "k": "速度 mm/s",
+    "patch": {},
+    "u": 0.5,
+    "why": "",
+    "expected": 0,
+    "result": -4.699252694663229e-15,
+    "error": 4.699252694663229e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 29,
+    "patch": {
+      "b": 15
+    },
+    "u": 0.25,
+    "expected": "不可达",
+    "result": "不可达 · 偏距与曲柄高度之差超过连杆长度"
+  },
+  {
+    "id": 30,
+    "patch": {
+      "base": 0
+    },
+    "expected": "双曲柄",
+    "result": "双曲柄"
+  },
+  {
+    "id": 30,
+    "patch": {
+      "base": 1
+    },
+    "expected": "曲柄摇杆",
+    "result": "曲柄摇杆"
+  },
+  {
+    "id": 30,
+    "patch": {
+      "base": 2
+    },
+    "expected": "双摇杆",
+    "result": "双摇杆"
+  },
+  {
+    "id": 30,
+    "patch": {
+      "base": 3
+    },
+    "expected": "曲柄摇杆",
+    "result": "曲柄摇杆"
+  },
+  {
+    "id": 31,
+    "k": "类型",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": "等号临界",
+    "result": "等号临界",
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 31,
+    "patch": {
+      "d": 120
+    },
+    "u": 0.25,
+    "expected": "不可装配",
+    "result": "不可装配 · 最长杆须短于其余三杆之和，等长时只能排成直线"
+  },
+  {
+    "id": 32,
+    "k": "时间比 K",
+    "patch": {
+      "work": 2,
+      "spec": 180
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 1,
+    "result": 1,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 32,
+    "k": "时间比 K",
+    "patch": {
+      "work": 2,
+      "spec": 210
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 1.4,
+    "result": 1.4,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 33,
+    "k": "压力角 °",
+    "patch": {},
+    "u": 0.2,
+    "why": "",
+    "expected": 3.190730040439675,
+    "result": 3.190730040439675,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 33,
+    "k": "压力角 °",
+    "patch": {},
+    "u": 0.6,
+    "why": "",
+    "expected": 33.210972379018024,
+    "result": 33.210972379018024,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 33,
+    "k": "压力角 °",
+    "patch": {},
+    "u": 0.75,
+    "why": "",
+    "expected": 6.3793702084427935,
+    "result": 6.3793702084427935,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 34,
+    "k": "力臂 mm",
+    "patch": {},
+    "u": 0.08229111230070242,
+    "why": "",
+    "expected": 0,
+    "result": 2.1316282072803006e-14,
+    "error": 2.1316282072803006e-14,
+    "tol": 0.000001
+  },
+  {
+    "id": 35,
+    "k": "拟合误差",
+    "patch": {
+      "task": 3,
+      "goal": 1.25
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 2.763088100543598e-7,
+    "error": 2.763088100543598e-7,
+    "tol": 0.001
+  },
+  {
+    "id": 35,
+    "patch": {
+      "task": 0,
+      "poses": "x"
+    },
+    "u": 0.25,
+    "expected": "数据",
+    "result": "数据格式不符，每组填写 4 个数，用分号分组"
+  },
+  {
+    "id": 36,
+    "k": "位移 mm",
+    "patch": {
+      "roller": 33
+    },
+    "u": 0.4,
+    "why": "",
+    "expected": 30,
+    "result": 30,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 36,
+    "k": "位移 mm",
+    "patch": {
+      "roller": 3
+    },
+    "u": 0.4,
+    "why": "",
+    "expected": 30,
+    "result": 30,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 37,
+    "k": "速度 mm/s",
+    "patch": {
+      "rpm": 60
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 90.00000000000003,
+    "result": 90.00000000000003,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 37,
+    "k": "加速度 mm/s²",
+    "patch": {
+      "rpm": 60
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": -1696.4600329384882,
+    "result": -1696.4600329384882,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 38,
+    "k": "位移 mm",
+    "patch": {},
+    "u": 1,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 38,
+    "k": "近休止 °",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 60,
+    "result": 60,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 38,
+    "patch": {
+      "rise": 230
+    },
+    "u": 0.25,
+    "expected": "超出",
+    "result": "分段超出 360° · 缩短推程、远休止或回程"
+  },
+  {
+    "id": 39,
+    "k": "位移 mm",
+    "patch": {},
+    "u": 0,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 40,
+    "k": "展长 mm",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 29.452431127404306,
+    "result": 29.452431127404314,
+    "error": 7.105427357601002e-15,
+    "tol": 0.000001
+  },
+  {
+    "id": 40,
+    "k": "正交残差",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": -5.684341886080801e-13,
+    "error": 5.684341886080801e-13,
+    "tol": 0.000001
+  },
+  {
+    "id": 41,
+    "k": "标准中心距 mm",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 60,
+    "result": 60,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 41,
+    "k": "从动转速 rpm",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": -50,
+    "result": -50,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 41,
+    "patch": {
+      "m2": 3
+    },
+    "u": 0.25,
+    "expected": "不匹配",
+    "result": "参数不匹配 · 标准齿轮需模数、压力角分别相等"
+  },
+  {
+    "id": 42,
+    "k": "根切风险",
+    "patch": {
+      "z": 12
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": "有",
+    "result": "有",
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 42,
+    "k": "根切风险",
+    "patch": {
+      "z": 24
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": "低",
+    "result": "低",
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 42,
+    "k": "刀具位移 mm",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 31.41592653589793,
+    "result": 31.41592653589793,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 43,
+    "k": "基圆半径 mm",
+    "patch": {
+      "x": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 18.79385241571817,
+    "result": 18.79385241571817,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 43,
+    "k": "无侧隙中心距 mm",
+    "patch": {
+      "x": 0
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 56,
+    "result": 55.99999999999431,
+    "error": 5.6914473134384025e-12,
+    "tol": 0.000001
+  },
+  {
+    "id": 44,
+    "k": "减速比",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 20,
+    "result": 20,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 44,
+    "k": "减速比",
+    "patch": {
+      "kind": 0,
+      "pair": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": null,
+    "result": null,
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 45,
+    "k": "传动比",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": -2,
+    "result": -2,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 45,
+    "k": "传动比",
+    "patch": {
+      "idler": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 2,
+    "result": 2,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 46,
+    "k": "行星架 rpm",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 30,
+    "result": 30,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 46,
+    "k": "约束残差",
+    "patch": {
+      "fix": 3
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 46,
+    "patch": {
+      "input": 1
+    },
+    "u": 0.25,
+    "expected": "冲突",
+    "result": "驱动冲突 · 固定件不能同时作为输入"
+  },
+  {
+    "id": 47,
+    "k": "共轴差 rpm",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 47,
+    "k": "行星架 rpm",
+    "patch": {
+      "condition": 1
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": null,
+    "result": null,
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 47,
+    "k": "行星架 rpm",
+    "patch": {
+      "condition": 2
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": null,
+    "result": null,
+    "error": null,
+    "tol": 0.000001
+  },
+  {
+    "id": 48,
+    "k": "输出圈数",
+    "patch": {},
+    "u": 1,
+    "why": "",
+    "expected": -0.01,
+    "result": -0.01,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 49,
+    "k": "输出角 °",
+    "patch": {},
+    "u": 1,
+    "why": "",
+    "expected": -90,
+    "result": -90,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 49,
+    "k": "输出角 °",
+    "patch": {},
+    "u": 0.94,
+    "why": "",
+    "expected": -90,
+    "result": -90,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 50,
+    "k": "冲突段数",
+    "patch": {},
+    "u": 0.25,
+    "why": "",
+    "expected": 0,
+    "result": 0,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 50,
+    "k": "冲突段数",
+    "patch": {
+      "t1": 80
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 1,
+    "result": 1,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 50,
+    "k": "冲突段数",
+    "patch": {
+      "t1": 340,
+      "w1": 45
+    },
+    "u": 0.25,
+    "why": "",
+    "expected": 1,
+    "result": 1,
+    "error": 0,
+    "tol": 0.000001
+  },
+  {
+    "id": 26,
+    "patch": {
+      "integrationSteps": 360
+    },
+    "expected": 18,
+    "result": 17.999543071550512,
+    "error": 0.0004569284494877479,
+    "tol": 0.0005
+  },
+  {
+    "id": 26,
+    "patch": {
+      "integrationSteps": 720
+    },
+    "expected": 18,
+    "result": 17.999885768322592,
+    "error": 0.00011423167740787221,
+    "tol": 0.0005
+  },
+  {
+    "id": 26,
+    "patch": {
+      "integrationSteps": 1440
+    },
+    "expected": 18,
+    "result": 17.99997144210787,
+    "error": 0.00002855789212929949,
+    "tol": 0.0005
+  },
+  {
+    "id": 1,
+    "patch": {
+      "kind": 0,
+      "tilt": 25,
+      "lead": 30
+    },
+    "case": "default",
+    "result": {
+      "位置参数": 60,
+      "允许自由度": 1,
+      "约束数": 2,
+      "运动": "绕轴转动"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 1,
+    "patch": {
+      "kind": 0,
+      "tilt": 25,
+      "lead": 30
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位置参数": 360,
+      "允许自由度": 1,
+      "约束数": 2,
+      "运动": "绕轴转动"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 1,
+    "patch": {
+      "kind": 10000000000,
+      "tilt": 25,
+      "lead": 30
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 2,
+    "patch": {
+      "view": 0,
+      "base": 3,
+      "form": 0,
+      "demo": 0
+    },
+    "case": "default",
+    "result": {
+      "输入角 °": 60,
+      "杆件数": 4,
+      "铰链数": 4,
+      "活动构件": 3
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 2,
+    "patch": {
+      "view": 0,
+      "base": 3,
+      "form": 0,
+      "demo": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输入角 °": 360,
+      "杆件数": 4,
+      "铰链数": 4,
+      "活动构件": 3
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 2,
+    "patch": {
+      "view": 10000000000,
+      "base": 3,
+      "form": 0,
+      "demo": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 3,
+    "patch": {
+      "edges": "AB BC CD",
+      "ground": "AD",
+      "high": 0,
+      "drivers": 1,
+      "layout": ""
+    },
+    "case": "default",
+    "result": {
+      "自由度 F": 1,
+      "活动杆 n": 3,
+      "低副 Pₗ": 4,
+      "高副 Pₕ": 0,
+      "驱动数": 1,
+      "判定": "计数满足运动确定条件"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 3,
+    "patch": {
+      "edges": "AB BC CD",
+      "ground": "AD",
+      "high": 0,
+      "drivers": 1,
+      "layout": ""
+    },
+    "case": "cycle boundary",
+    "result": {
+      "自由度 F": 1,
+      "活动杆 n": 3,
+      "低副 Pₗ": 4,
+      "高副 Pₕ": 0,
+      "驱动数": 1,
+      "判定": "计数满足运动确定条件"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 3,
+    "patch": {
+      "edges": null,
+      "ground": "AD",
+      "high": 0,
+      "drivers": 1,
+      "layout": ""
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 4,
+    "patch": {
+      "k": 3,
+      "split": 0
+    },
+    "case": "default",
+    "result": {
+      "等效转动副": 2,
+      "平面约束": 4,
+      "独立杆数": 3
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 4,
+    "patch": {
+      "k": 3,
+      "split": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "等效转动副": 2,
+      "平面约束": 4,
+      "独立杆数": 3
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 4,
+    "patch": {
+      "k": 10000000000,
+      "split": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 5,
+    "patch": {
+      "lock": 0,
+      "h": 40
+    },
+    "case": "default",
+    "result": {
+      "位移 mm": 8.743420870379168,
+      "总自由度": 2,
+      "局部自由度": 1,
+      "主运动": 1
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 5,
+    "patch": {
+      "lock": 0,
+      "h": 40
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位移 mm": 0,
+      "总自由度": 2,
+      "局部自由度": 1,
+      "主运动": 1
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 5,
+    "patch": {
+      "lock": 10000000000,
+      "h": 40
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 6,
+    "patch": {
+      "add": 1,
+      "r": 100,
+      "z": 100
+    },
+    "case": "default",
+    "result": {
+      "闭环残差 mm": 0,
+      "名义自由度": 0,
+      "独立约束": 11,
+      "实际自由度": 1
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 6,
+    "patch": {
+      "add": 1,
+      "r": 100,
+      "z": 100
+    },
+    "case": "cycle boundary",
+    "result": {
+      "闭环残差 mm": 0,
+      "名义自由度": 0,
+      "独立约束": 11,
+      "实际自由度": 1
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 6,
+    "patch": {
+      "add": 10000000000,
+      "r": 100,
+      "z": 100
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 7,
+    "patch": {
+      "drive": 0,
+      "remove": 0
+    },
+    "case": "default",
+    "result": {
+      "分离进度 %": 16.666666666666664,
+      "正确组自由度": 0,
+      "内副": 1,
+      "外副": 2
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 7,
+    "patch": {
+      "drive": 0,
+      "remove": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "分离进度 %": 100,
+      "正确组自由度": 0,
+      "内副": 1,
+      "外副": 2
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 7,
+    "patch": {
+      "drive": 10000000000,
+      "remove": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 8,
+    "patch": {
+      "test": 0,
+      "step": 3,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "C 速度 mm/s": 31.168544059827685,
+      "C 加速度 mm/s²": 58.612612680577804,
+      "连杆 ω rad/s": -0.24855007747321178,
+      "摇杆 ω rad/s": 0.34631715622030756,
+      "摇杆 α rad/s²": 0.6401122180077854,
+      "IC / IB": 0.6200784820123885,
+      "图解误差 mm/s": 3.552713678800501e-15
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 8,
+    "patch": {
+      "test": 0,
+      "step": 3,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "C 速度 mm/s": 34.799180162840806,
+      "C 加速度 mm/s²": 72.58767415681167,
+      "连杆 ω rad/s": -0.3866575573648976,
+      "摇杆 ω rad/s": -0.38665755736489776,
+      "摇杆 α rad/s²": 0.7925520246428004,
+      "IC / IB": 0.6923076923076927,
+      "图解误差 mm/s": 0
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 8,
+    "patch": {
+      "test": 10000000000,
+      "step": 3,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 9,
+    "patch": {
+      "basePoint": 0,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "C 速度 mm/s": 31.168544059827685,
+      "C 加速度 mm/s²": 58.612612680577804,
+      "连杆 ω rad/s": -0.24855007747321178,
+      "摇杆 ω rad/s": 0.34631715622030756,
+      "摇杆 α rad/s²": 0.6401122180077854,
+      "相对速度 mm/s": 34.797010846249655,
+      "正交残差": -2.2737367544323206e-13
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 9,
+    "patch": {
+      "basePoint": 0,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "C 速度 mm/s": 34.799180162840806,
+      "C 加速度 mm/s²": 72.58767415681167,
+      "连杆 ω rad/s": -0.3866575573648976,
+      "摇杆 ω rad/s": -0.38665755736489776,
+      "摇杆 α rad/s²": 0.7925520246428004,
+      "相对速度 mm/s": 54.13205803108567,
+      "正交残差": -9.094947017729282e-13
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 9,
+    "patch": {
+      "basePoint": 10000000000,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 10,
+    "patch": {
+      "alpha": 0,
+      "fixed": 1,
+      "basePoint": 0,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "C 速度 mm/s": 31.168544059827685,
+      "C 加速度 mm/s²": 58.612612680577804,
+      "连杆 ω rad/s": -0.24855007747321178,
+      "摇杆 ω rad/s": 0.34631715622030756,
+      "摇杆 α rad/s²": 0.6401122180077854,
+      "法向 mm/s²": 63.16546816697189,
+      "切向 mm/s²": 0
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 10,
+    "patch": {
+      "alpha": 0,
+      "fixed": 1,
+      "basePoint": 0,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "C 速度 mm/s": 34.799180162840806,
+      "C 加速度 mm/s²": 72.58767415681167,
+      "连杆 ω rad/s": -0.3866575573648976,
+      "摇杆 ω rad/s": -0.38665755736489776,
+      "摇杆 α rad/s²": 0.7925520246428004,
+      "法向 mm/s²": 63.16546816697189,
+      "切向 mm/s²": 0
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 10,
+    "patch": {
+      "alpha": 10000000000,
+      "fixed": 1,
+      "basePoint": 0,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 11,
+    "patch": {
+      "step": 3,
+      "scale": 1,
+      "pole": 0,
+      "px": 10,
+      "py": 10,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "C 速度 mm/s": 31.168544059827685,
+      "C 加速度 mm/s²": 58.612612680577804,
+      "连杆 ω rad/s": -0.24855007747321178,
+      "摇杆 ω rad/s": 0.34631715622030756,
+      "摇杆 α rad/s²": 0.6401122180077854,
+      "闭合误差": 8.881784197001252e-16,
+      "作图误差": 43.818385336180974,
+      "解 x": -30.35533852834461,
+      "解 y": -7.073299204686381
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 11,
+    "patch": {
+      "step": 3,
+      "scale": 1,
+      "pole": 0,
+      "px": 10,
+      "py": 10,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "C 速度 mm/s": 34.799180162840806,
+      "C 加速度 mm/s²": 72.58767415681167,
+      "连杆 ω rad/s": -0.3866575573648976,
+      "摇杆 ω rad/s": -0.38665755736489776,
+      "摇杆 α rad/s²": 0.7925520246428004,
+      "闭合误差": 7.944109290391274e-15,
+      "作图误差": 23.94103944889411,
+      "解 x": 33.8598984680388,
+      "解 y": 8.030580037578648
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 11,
+    "patch": {
+      "step": 10000000000,
+      "scale": 1,
+      "pole": 0,
+      "px": 10,
+      "py": 10,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 12,
+    "patch": {
+      "omit": 0,
+      "alpha": 0,
+      "step": 3,
+      "scale": 1,
+      "pole": 0,
+      "px": 10,
+      "py": 10,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "C 速度 mm/s": 31.168544059827685,
+      "C 加速度 mm/s²": 58.612612680577804,
+      "连杆 ω rad/s": -0.24855007747321178,
+      "摇杆 ω rad/s": 0.34631715622030756,
+      "摇杆 α rad/s²": 0.6401122180077854,
+      "闭合误差": 7.105427357601002e-15,
+      "作图误差": 71.97440874072618,
+      "解 x": -53.65741358477518,
+      "解 y": -23.58644383190935
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 12,
+    "patch": {
+      "omit": 0,
+      "alpha": 0,
+      "step": 3,
+      "scale": 1,
+      "pole": 0,
+      "px": 10,
+      "py": 10,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "C 速度 mm/s": 34.799180162840806,
+      "C 加速度 mm/s²": 72.58767415681167,
+      "连杆 ω rad/s": -0.3866575573648976,
+      "摇杆 ω rad/s": -0.38665755736489776,
+      "摇杆 α rad/s²": 0.7925520246428004,
+      "闭合误差": 3.552713678800501e-15,
+      "作图误差": 85.94192305458992,
+      "解 x": -66.29930341057675,
+      "解 y": -29.552881530702724
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 12,
+    "patch": {
+      "omit": 10000000000,
+      "alpha": 0,
+      "step": 3,
+      "scale": 1,
+      "pole": 0,
+      "px": 10,
+      "py": 10,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 13,
+    "patch": {
+      "rpm": 18,
+      "v": 25,
+      "r": 100
+    },
+    "case": "default",
+    "result": {
+      "科氏项 mm/s²": 94.24777960769379,
+      "法向项 mm/s²": -404.65378044466365,
+      "合量 mm/s²": 415.4844473492822,
+      "位置 mm": 113.88888888888889
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 13,
+    "patch": {
+      "rpm": 18,
+      "v": 25,
+      "r": 100
+    },
+    "case": "cycle boundary",
+    "result": {
+      "科氏项 mm/s²": 94.24777960769379,
+      "法向项 mm/s²": -651.3938904718976,
+      "合量 mm/s²": 658.1767577977021,
+      "位置 mm": 183.33333333333334
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 13,
+    "patch": {
+      "rpm": 10000000000,
+      "v": 25,
+      "r": 100
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 14,
+    "patch": {
+      "test": 0,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "C 速度 mm/s": 31.168544059827685,
+      "C 加速度 mm/s²": 58.612612680577804,
+      "连杆 ω rad/s": -0.24855007747321178,
+      "摇杆 ω rad/s": 0.34631715622030756,
+      "摇杆 α rad/s²": 0.6401122180077854,
+      "位置 1 误差": 3.66205343881779e-15,
+      "位置 2 误差": 0,
+      "位置 3 误差": 3.552713678800501e-15
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 14,
+    "patch": {
+      "test": 0,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "C 速度 mm/s": 34.799180162840806,
+      "C 加速度 mm/s²": 72.58767415681167,
+      "连杆 ω rad/s": -0.3866575573648976,
+      "摇杆 ω rad/s": -0.38665755736489776,
+      "摇杆 α rad/s²": 0.7925520246428004,
+      "位置 1 误差": 3.66205343881779e-15,
+      "位置 2 误差": 0,
+      "位置 3 误差": 3.552713678800501e-15
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 14,
+    "patch": {
+      "test": 10000000000,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 15,
+    "patch": {
+      "iso": 0,
+      "load": 100,
+      "pos": 70,
+      "angle": 270,
+      "fr": 0,
+      "mu": 0.25,
+      "pre": 100,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "驱动力矩 N·m": -0.39401268633783354,
+      "Aₓ N": 14.891557859731508,
+      "Aᵧ N": 6.09230050001494,
+      "Dₓ N": -14.89155785973149,
+      "Dᵧ N": 93.90769949998506,
+      "力残差 N": 2.6645352591003757e-15,
+      "矩残差 N·m": 0
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 15,
+    "patch": {
+      "iso": 0,
+      "load": 100,
+      "pos": 70,
+      "angle": 270,
+      "fr": 0,
+      "mu": 0.25,
+      "pre": 100,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "驱动力矩 N·m": 0.4473372781065094,
+      "Aₓ N": 13.94957393879011,
+      "Aᵧ N": 11.183431952662733,
+      "Dₓ N": -13.949573938790092,
+      "Dᵧ N": 88.81656804733727,
+      "力残差 N": 3.552713678800501e-15,
+      "矩残差 N·m": 0
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 15,
+    "patch": {
+      "iso": 10000000000,
+      "load": 100,
+      "pos": 70,
+      "angle": 270,
+      "fr": 0,
+      "mu": 0.25,
+      "pre": 100,
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 16,
+    "patch": {
+      "mode": 0,
+      "mass": 5,
+      "r": 60,
+      "J": 0.4,
+      "alpha": 3,
+      "rpm": 30
+    },
+    "case": "default",
+    "result": {
+      "惯性力 N": 3.094643467842494,
+      "惯性力偶 N·m": -1.2000000000000002,
+      "质心加速度 m/s²": 0.6189286935684988
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 16,
+    "patch": {
+      "mode": 0,
+      "mass": 5,
+      "r": 60,
+      "J": 0.4,
+      "alpha": 3,
+      "rpm": 30
+    },
+    "case": "cycle boundary",
+    "result": {
+      "惯性力 N": 3.094643467842494,
+      "惯性力偶 N·m": -1.2000000000000002,
+      "质心加速度 m/s²": 0.6189286935684988
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 16,
+    "patch": {
+      "mode": 10000000000,
+      "mass": 5,
+      "r": 60,
+      "J": 0.4,
+      "alpha": 3,
+      "rpm": 30
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 17,
+    "patch": {
+      "angle": 22,
+      "mu": 0.4,
+      "kin": 0.28,
+      "mass": 5,
+      "push": 0
+    },
+    "case": "default",
+    "result": {
+      "位移 m": -0.003917021075298767,
+      "速度 m/s": -0.0940085058071704,
+      "静摩擦上限 N": 18.19134722660037,
+      "实际摩擦 N": 12.73394305862026,
+      "支持力 N": 45.47836806650093,
+      "重力沿坡 N": -18.374453407050485,
+      "临界角 °": 21.80140948635181,
+      "加速度 m/s²": -1.1281020696860449
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 17,
+    "patch": {
+      "angle": 22,
+      "mu": 0.4,
+      "kin": 0.28,
+      "mass": 5,
+      "push": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位移 m": -0.1410127587107556,
+      "速度 m/s": -0.5640510348430224,
+      "静摩擦上限 N": 18.19134722660037,
+      "实际摩擦 N": 12.73394305862026,
+      "支持力 N": 45.47836806650093,
+      "重力沿坡 N": -18.374453407050485,
+      "临界角 °": 21.80140948635181,
+      "加速度 m/s²": -1.1281020696860449
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 17,
+    "patch": {
+      "angle": 10000000000,
+      "mu": 0.4,
+      "kin": 0.28,
+      "mass": 5,
+      "push": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 18,
+    "patch": {
+      "r": 38,
+      "mu": 0.18,
+      "load": 250,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "摩擦矩 N·m": -1.71,
+      "摩擦圆半径 mm": 6.84,
+      "轴角 °": 59.99999999999999
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 18,
+    "patch": {
+      "r": 38,
+      "mu": 0.18,
+      "load": 250,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "摩擦矩 N·m": -1.71,
+      "摩擦圆半径 mm": 6.84,
+      "轴角 °": 360
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 18,
+    "patch": {
+      "r": 10000000000,
+      "mu": 0.18,
+      "load": 250,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 19,
+    "patch": {
+      "lead": 8,
+      "d": 32,
+      "mu": 0.14,
+      "load": 500,
+      "off": 0
+    },
+    "case": "default",
+    "result": {
+      "轴向位移 mm": 1.3333333333333333,
+      "升角 °": 4.5498653091210866,
+      "摩擦角 °": 7.96961039432136,
+      "提升力矩 N·m": 1.7764104880772258,
+      "下降力矩 N·m": 0.47805429830748125
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 19,
+    "patch": {
+      "lead": 8,
+      "d": 32,
+      "mu": 0.14,
+      "load": 500,
+      "off": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "轴向位移 mm": 8,
+      "升角 °": 4.5498653091210866,
+      "摩擦角 °": 7.96961039432136,
+      "提升力矩 N·m": 1.7764104880772258,
+      "下降力矩 N·m": 0.47805429830748125
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 19,
+    "patch": {
+      "lead": 10000000000,
+      "d": 32,
+      "mu": 0.14,
+      "load": 500,
+      "off": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 20,
+    "patch": {
+      "T": 20,
+      "rpm": 90,
+      "e1": 90,
+      "e2": 80,
+      "storage": 0,
+      "rev": 0
+    },
+    "case": "default",
+    "result": {
+      "总效率 %": 71.99999999999999,
+      "输入 W": 188.49555921538757,
+      "输出 W": 135.71680263507903,
+      "损失 W": 52.77875658030854,
+      "储能率 W": 0
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 20,
+    "patch": {
+      "T": 20,
+      "rpm": 90,
+      "e1": 90,
+      "e2": 80,
+      "storage": 0,
+      "rev": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "总效率 %": 71.99999999999999,
+      "输入 W": 188.49555921538757,
+      "输出 W": 135.71680263507903,
+      "损失 W": 52.77875658030854,
+      "储能率 W": 0
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 20,
+    "patch": {
+      "T": 10000000000,
+      "rpm": 90,
+      "e1": 90,
+      "e2": 80,
+      "storage": 0,
+      "rev": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 21,
+    "patch": {
+      "m1": 2,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 122,
+      "rpm": 120
+    },
+    "case": "default",
+    "result": {
+      "离心力 N": 20.66474289084225,
+      "力偶 N·m": 0,
+      "合向量 kg·mm": 130.8610130852951,
+      "一阶矩 kg·mm²": 0,
+      "质心偏心 mm": 32.715253271323775,
+      "水平力 N": -12.86410491190249
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 21,
+    "patch": {
+      "m1": 2,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 122,
+      "rpm": 120
+    },
+    "case": "cycle boundary",
+    "result": {
+      "离心力 N": 20.66474289084225,
+      "力偶 N·m": 0,
+      "合向量 kg·mm": 130.8610130852951,
+      "一阶矩 kg·mm²": 0,
+      "质心偏心 mm": 32.715253271323775,
+      "水平力 N": 7.573653619435887
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 21,
+    "patch": {
+      "m1": 10000000000,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 122,
+      "rpm": 120
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 22,
+    "patch": {
+      "m1": 2,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 195,
+      "rpm": 120,
+      "z1": -65,
+      "z2": 65,
+      "view": 1
+    },
+    "case": "default",
+    "result": {
+      "离心力 N": 1.0957462050031184e-15,
+      "力偶 N·m": 2.258165486969245,
+      "合向量 kg·mm": 6.938893903907228e-15,
+      "一阶矩 kg·mm²": 14300,
+      "质心偏心 mm": 1.734723475976807e-15,
+      "水平力 N": 9.489440496330918e-16
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 22,
+    "patch": {
+      "m1": 2,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 195,
+      "rpm": 120,
+      "z1": -65,
+      "z2": 65,
+      "view": 1
+    },
+    "case": "cycle boundary",
+    "result": {
+      "离心力 N": 1.0957462050031184e-15,
+      "力偶 N·m": 2.258165486969245,
+      "合向量 kg·mm": 6.938893903907228e-15,
+      "一阶矩 kg·mm²": 14300,
+      "质心偏心 mm": 1.734723475976807e-15,
+      "水平力 N": -2.0128531239523925e-31
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 22,
+    "patch": {
+      "m1": 10000000000,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 195,
+      "rpm": 120,
+      "z1": -65,
+      "z2": 65,
+      "view": 1
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 23,
+    "patch": {
+      "m1": 2,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 195,
+      "rpm": 120,
+      "z1": -65,
+      "z2": 65,
+      "view": 1,
+      "za": -100,
+      "zb": 100,
+      "m3": 0,
+      "r3": 60,
+      "t3": 0,
+      "m4": 0,
+      "r4": 60,
+      "t4": 0,
+      "tol": 0.5,
+      "tolH": 25
+    },
+    "case": "default",
+    "result": {
+      "离心力 N": 1.0957462050031184e-15,
+      "力偶 N·m": 2.258165486969245,
+      "合向量 kg·mm": 6.938893903907228e-15,
+      "一阶矩 kg·mm²": 14300,
+      "质心偏心 mm": 1.734723475976807e-15,
+      "水平力 N": 9.489440496330918e-16,
+      "原合量 kg·mm": 6.938893903907228e-15,
+      "原一阶矩 kg·mm²": 14300,
+      "校核": "超差"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 23,
+    "patch": {
+      "m1": 2,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 195,
+      "rpm": 120,
+      "z1": -65,
+      "z2": 65,
+      "view": 1,
+      "za": -100,
+      "zb": 100,
+      "m3": 0,
+      "r3": 60,
+      "t3": 0,
+      "m4": 0,
+      "r4": 60,
+      "t4": 0,
+      "tol": 0.5,
+      "tolH": 25
+    },
+    "case": "cycle boundary",
+    "result": {
+      "离心力 N": 1.0957462050031184e-15,
+      "力偶 N·m": 2.258165486969245,
+      "合向量 kg·mm": 6.938893903907228e-15,
+      "一阶矩 kg·mm²": 14300,
+      "质心偏心 mm": 1.734723475976807e-15,
+      "水平力 N": -2.0128531239523925e-31,
+      "原合量 kg·mm": 6.938893903907228e-15,
+      "原一阶矩 kg·mm²": 14300,
+      "校核": "超差"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 23,
+    "patch": {
+      "m1": 10000000000,
+      "r1": 55,
+      "t1": 15,
+      "m2": 2,
+      "r2": 55,
+      "t2": 195,
+      "rpm": 120,
+      "z1": -65,
+      "z2": 65,
+      "view": 1,
+      "za": -100,
+      "zb": 100,
+      "m3": 0,
+      "r3": 60,
+      "t3": 0,
+      "m4": 0,
+      "r4": 60,
+      "t4": 0,
+      "tol": 0.5,
+      "tolH": 25
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 24,
+    "patch": {
+      "mode": 0,
+      "initial": 30,
+      "T": 14,
+      "load": 8,
+      "step": 15,
+      "at": 3,
+      "J": 2
+    },
+    "case": "default",
+    "result": {
+      "转速 rpm": 58.64788975654116,
+      "转角 rad": 4.641592653589793,
+      "角加速度 rad/s²": 3,
+      "净功率 W": 36.84955592153876,
+      "动能 J": 37.71916032262811,
+      "净功 J": 27.849555921538755,
+      "驱动力矩 N·m": 14,
+      "阻力矩 N·m": 8
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 24,
+    "patch": {
+      "mode": 0,
+      "initial": 30,
+      "T": 14,
+      "load": 8,
+      "step": 15,
+      "at": 3,
+      "J": 2
+    },
+    "case": "cycle boundary",
+    "result": {
+      "转速 rpm": 201.88733853924697,
+      "转角 rad": 72.84955592153875,
+      "角加速度 rad/s²": 3,
+      "净功率 W": 126.84955592153875,
+      "动能 J": 446.9669399303219,
+      "净功 J": 437.09733552923257,
+      "驱动力矩 N·m": 14,
+      "阻力矩 N·m": 8
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 24,
+    "patch": {
+      "mode": 10000000000,
+      "initial": 30,
+      "T": 14,
+      "load": 8,
+      "step": 15,
+      "at": 3,
+      "J": 2
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 25,
+    "patch": {
+      "J": 1,
+      "J2": 4,
+      "ratio": 0.5,
+      "ref": 0,
+      "mass": 5,
+      "r": 60,
+      "load": 8,
+      "rpm": 30
+    },
+    "case": "default",
+    "result": {
+      "从动折算 kg·m²": 1,
+      "总等效 kg·m²": 2.0135,
+      "折算矩 N·m": 4,
+      "动能 J": 9.93622423079671
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 25,
+    "patch": {
+      "J": 1,
+      "J2": 4,
+      "ratio": 0.5,
+      "ref": 0,
+      "mass": 5,
+      "r": 60,
+      "load": 8,
+      "rpm": 30
+    },
+    "case": "cycle boundary",
+    "result": {
+      "从动折算 kg·m²": 1,
+      "总等效 kg·m²": 2,
+      "折算矩 N·m": 4,
+      "动能 J": 9.869604401089358
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 25,
+    "patch": {
+      "J": 10000000000,
+      "J2": 4,
+      "ratio": 0.5,
+      "ref": 0,
+      "mass": 5,
+      "r": 60,
+      "load": 8,
+      "rpm": 30
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 26,
+    "patch": {
+      "T": 22,
+      "load": 22,
+      "amp": 9,
+      "amp2": 3,
+      "shift": 0,
+      "rpm": 120,
+      "J": 0.5
+    },
+    "case": "default",
+    "result": {
+      "累计功 J": 3.200966312374403,
+      "输入 N·m": 29.794228634059948,
+      "阻力 N·m": 20.5,
+      "盈亏功 J": 18.89252132824094,
+      "净功 J": -2.7169239080748753e-14,
+      "峰值角 °": 163.5,
+      "谷值角 °": 16.5
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 26,
+    "patch": {
+      "T": 22,
+      "load": 22,
+      "amp": 9,
+      "amp2": 3,
+      "shift": 0,
+      "rpm": 120,
+      "J": 0.5
+    },
+    "case": "cycle boundary",
+    "result": {
+      "累计功 J": -2.7169239080748753e-14,
+      "输入 N·m": 21.999999999999996,
+      "阻力 N·m": 25,
+      "盈亏功 J": 18.89252132824094,
+      "净功 J": -2.7169239080748753e-14,
+      "峰值角 °": 163.5,
+      "谷值角 °": 16.5
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 26,
+    "patch": {
+      "T": 10000000000,
+      "load": 22,
+      "amp": 9,
+      "amp2": 3,
+      "shift": 0,
+      "rpm": 120,
+      "J": 0.5
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 27,
+    "patch": {
+      "T": 22,
+      "load": 22,
+      "amp": 9,
+      "amp2": 3,
+      "shift": 0,
+      "rpm": 120,
+      "J": 0.5,
+      "mass": 5,
+      "r": 210,
+      "ring": 0,
+      "delta": 0.05
+    },
+    "case": "default",
+    "result": {
+      "加装后 rpm": 113.16048098115337,
+      "原转速 rpm": 111.7626896507933,
+      "总需求 kg·m²": 2.3927657787068544,
+      "需增加 kg·m²": 1.8927657787068544,
+      "已加 kg·m²": 0.11024999999999999,
+      "现有 kg·m²": 0.5,
+      "波动系数": 0.19604799497802985,
+      "能量复核 J": 18.892521328240925,
+      "累计功 J": 3.200966312374403,
+      "输入 N·m": 29.794228634059948,
+      "阻力 N·m": 20.5,
+      "盈亏功 J": 18.89252132824094,
+      "净功 J": -2.7169239080748753e-14,
+      "峰值角 °": 163.5,
+      "谷值角 °": 16.5
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 27,
+    "patch": {
+      "T": 22,
+      "load": 22,
+      "amp": 9,
+      "amp2": 3,
+      "shift": 0,
+      "rpm": 120,
+      "J": 0.5,
+      "mass": 5,
+      "r": 210,
+      "ring": 0,
+      "delta": 0.05
+    },
+    "case": "cycle boundary",
+    "result": {
+      "加装后 rpm": 108.8515497205963,
+      "原转速 rpm": 106.41111922130622,
+      "总需求 kg·m²": 2.3927657787068544,
+      "需增加 kg·m²": 1.8927657787068544,
+      "已加 kg·m²": 0.11024999999999999,
+      "现有 kg·m²": 0.5,
+      "波动系数": 0.19604799497802985,
+      "能量复核 J": 18.892521328240925,
+      "累计功 J": -2.7169239080748753e-14,
+      "输入 N·m": 21.999999999999996,
+      "阻力 N·m": 25,
+      "盈亏功 J": 18.89252132824094,
+      "净功 J": -2.7169239080748753e-14,
+      "峰值角 °": 163.5,
+      "谷值角 °": 16.5
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 27,
+    "patch": {
+      "T": 10000000000,
+      "load": 22,
+      "amp": 9,
+      "amp2": 3,
+      "shift": 0,
+      "rpm": 120,
+      "J": 0.5,
+      "mass": 5,
+      "r": 210,
+      "ring": 0,
+      "delta": 0.05
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 28,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "drive": 0,
+      "start": 0,
+      "trace": 48,
+      "offset": 12
+    },
+    "case": "default",
+    "result": {
+      "输出角 °": 103.11681319002058,
+      "输入角 °": 59.99999999999998,
+      "摆角 °": 53.28164765039463,
+      "传动角 °": 80.86680221629618,
+      "输出 ω rad/s": 0.34631715622030756,
+      "最小 γ °": 49.398533500045524,
+      "对应输入 °": 180,
+      "闭环误差 mm": 1.4210854715202004e-14,
+      "摇杆角速度 °/s": 19.842511424396427,
+      "摇杆角加速度 °/s²": 36.67572850660415,
+      "固定点 Dₓ mm": 170,
+      "Pᵧ mm": 71.19270032772474,
+      "Pₓ mm": 77.6525314610952
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 28,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "drive": 0,
+      "start": 0,
+      "trace": 48,
+      "offset": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输出角 °": 103.34236379708825,
+      "输入角 °": 0,
+      "摆角 °": 53.28164765039463,
+      "传动角 °": 64.62306647484768,
+      "输出 ω rad/s": -0.38665755736489776,
+      "最小 γ °": 49.398533500045524,
+      "对应输入 °": 180,
+      "闭环误差 mm": 2.842170943040401e-14,
+      "摇杆角速度 °/s": -22.15384615384616,
+      "摇杆角加速度 °/s²": 45.40988605658088,
+      "固定点 Dₓ mm": 170,
+      "Pᵧ mm": 51.396605030106294,
+      "Pₓ mm": 84.92470357586406
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 28,
+    "patch": {
+      "a": 10000000000,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "drive": 0,
+      "start": 0,
+      "trace": 48,
+      "offset": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 29,
+    "patch": {
+      "a": 45,
+      "b": 140,
+      "offset": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "位置 mm": 156.96653858860202,
+      "速度 mm/s": -57.1670609947492,
+      "加速度 mm/s²": -24.13944124097726,
+      "行程 mm": 90,
+      "内极位 mm": 95,
+      "外极位 mm": 185
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 29,
+    "patch": {
+      "a": 45,
+      "b": 140,
+      "offset": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位置 mm": 185,
+      "速度 mm/s": 1.8302352600267314e-14,
+      "加速度 mm/s²": -93.90223615893589,
+      "行程 mm": 90,
+      "内极位 mm": 95,
+      "外极位 mm": 185
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 29,
+    "patch": {
+      "a": 10000000000,
+      "b": 140,
+      "offset": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 30,
+    "patch": {
+      "a": 20,
+      "b": 40,
+      "c": 60,
+      "d": 50,
+      "base": 3,
+      "branch": 0,
+      "evolve": 0,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "输出角 °": 114.79753344367036,
+      "输入角 °": 59.99999999999998,
+      "摆角 °": 47.18080930906915,
+      "传动角 °": 46.56746344221025,
+      "输出 ω rad/s": -0.08257110786748272,
+      "最小 γ °": 26.38432974940796,
+      "对应输入 °": 0,
+      "闭环误差 mm": 1.4210854715202004e-14
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 30,
+    "patch": {
+      "a": 20,
+      "b": 40,
+      "c": 60,
+      "d": 50,
+      "base": 3,
+      "branch": 0,
+      "evolve": 0,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输出角 °": 143.66394248538606,
+      "输入角 °": 0,
+      "摆角 °": 47.18080930906915,
+      "传动角 °": 26.38432974940796,
+      "输出 ω rad/s": -0.837758040957278,
+      "最小 γ °": 26.38432974940796,
+      "对应输入 °": 0,
+      "闭环误差 mm": 7.105427357601002e-15
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 30,
+    "patch": {
+      "a": 10000000000,
+      "b": 40,
+      "c": 60,
+      "d": 50,
+      "base": 3,
+      "branch": 0,
+      "evolve": 0,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 31,
+    "patch": {
+      "a": 20,
+      "b": 40,
+      "c": 50,
+      "d": 70,
+      "base": 3,
+      "branch": 0
+    },
+    "case": "default",
+    "result": {
+      "构型角 °": 124.12757808472347,
+      "s + l mm": 90,
+      "p + q mm": 90,
+      "余量 mm": 0,
+      "类型": "等号临界",
+      "整转输入": "可整转"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 31,
+    "patch": {
+      "a": 20,
+      "b": 40,
+      "c": 50,
+      "d": 70,
+      "base": 3,
+      "branch": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "构型角 °": 132.84364304359636,
+      "s + l mm": 90,
+      "p + q mm": 90,
+      "余量 mm": 0,
+      "类型": "等号临界",
+      "整转输入": "可整转"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 31,
+    "patch": {
+      "a": 10000000000,
+      "b": 40,
+      "c": 50,
+      "d": 70,
+      "base": 3,
+      "branch": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 32,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "work": 0,
+      "spec": 210
+    },
+    "case": "default",
+    "result": {
+      "输出角 °": 103.11681319002058,
+      "工作角 °": 184.5671850099498,
+      "回程角 °": 175.4328149900502,
+      "极位夹角 °": 4.56718500994981,
+      "工作 s": 2.5634331251381917,
+      "回程 s": 2.4365668748618083,
+      "时间比 K": 1.0520676249789283
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 32,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "work": 0,
+      "spec": 210
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输出角 °": 103.34236379708825,
+      "工作角 °": 184.5671850099498,
+      "回程角 °": 175.4328149900502,
+      "极位夹角 °": 4.56718500994981,
+      "工作 s": 2.5634331251381917,
+      "回程 s": 2.4365668748618083,
+      "时间比 K": 1.0520676249789283
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 32,
+    "patch": {
+      "a": 10000000000,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "work": 0,
+      "spec": 210
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 33,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "reverse": 0
+    },
+    "case": "default",
+    "result": {
+      "传动角 °": 80.86680221629618,
+      "压力角 °": 9.133197783703821,
+      "互余和 °": 90,
+      "输出速度 mm/s": 31.168544059827685,
+      "最小 γ °": 49.398533500045524,
+      "对应输入 °": 180
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 33,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "reverse": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "传动角 °": 64.62306647484769,
+      "压力角 °": 25.37693352515231,
+      "互余和 °": 90,
+      "输出速度 mm/s": 34.799180162840806,
+      "最小 γ °": 49.398533500045524,
+      "对应输入 °": 180
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 33,
+    "patch": {
+      "a": 10000000000,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "reverse": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 34,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "reverse": 1,
+      "load": 100,
+      "delta": 0
+    },
+    "case": "default",
+    "result": {
+      "输出力矩 N·m": -2.4488685143821773,
+      "力臂 mm": 24.488685143821773,
+      "传力角 °": 37.74998902627561,
+      "共线死点": "否"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 34,
+    "patch": {
+      "a": 40,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "reverse": 1,
+      "load": 100,
+      "delta": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输出力矩 N·m": 2.502021884968389,
+      "力臂 mm": 25.020218849683886,
+      "传力角 °": 38.71929732224057,
+      "共线死点": "否"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 34,
+    "patch": {
+      "a": 10000000000,
+      "b": 140,
+      "c": 90,
+      "d": 170,
+      "branch": 0,
+      "rpm": 12,
+      "reverse": 1,
+      "load": 100,
+      "delta": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 35,
+    "patch": {
+      "task": 3,
+      "d": 170,
+      "poses": "30,98,55,30;90,68,61,18;180,26,22,20",
+      "angles": "30,99;90,114;180,150",
+      "track": "30,98,55;90,68,61;180,26,22",
+      "goal": 1.25,
+      "tol": 0.1,
+      "pick": 0
+    },
+    "case": "default",
+    "result": {
+      "输出角 °": 70.1960324543222,
+      "拟合误差": 2.763088100543598e-7,
+      "杆 1 mm": 51.849999999999994,
+      "杆 2 mm": 203.34462918656,
+      "杆 3 mm": 129.88325208433892,
+      "最小 γ °": 33.081735154775664,
+      "分支": "开式"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 35,
+    "patch": {
+      "task": 3,
+      "d": 170,
+      "poses": "30,98,55,30;90,68,61,18;180,26,22,20",
+      "angles": "30,99;90,114;180,150",
+      "track": "30,98,55;90,68,61;180,26,22",
+      "goal": 1.25,
+      "tol": 0.1,
+      "pick": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输出角 °": 69.95454845502215,
+      "拟合误差": 2.763088100543598e-7,
+      "杆 1 mm": 51.849999999999994,
+      "杆 2 mm": 203.34462918656,
+      "杆 3 mm": 129.88325208433892,
+      "最小 γ °": 33.081735154775664,
+      "分支": "开式"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 35,
+    "patch": {
+      "task": 10000000000,
+      "d": 170,
+      "poses": "30,98,55,30;90,68,61,18;180,26,22,20",
+      "angles": "30,99;90,114;180,150",
+      "track": "30,98,55;90,68,61;180,26,22",
+      "goal": 1.25,
+      "tol": 0.1,
+      "pick": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 36,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30
+    },
+    "case": "default",
+    "result": {
+      "位移 mm": 14.99999999999999,
+      "速度 mm/s": 90.00000000000001,
+      "加速度 mm/s²": 4.2862890651542056e-13,
+      "跃度 mm/s³": -3997.1897824411913,
+      "压力角 °": 20.90545006032378,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 36,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位移 mm": 0,
+      "速度 mm/s": 0,
+      "加速度 mm/s²": 0,
+      "跃度 mm/s³": null,
+      "压力角 °": 0,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 36,
+    "patch": {
+      "type": 10000000000,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 37,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30
+    },
+    "case": "default",
+    "result": {
+      "位移 mm": 14.99999999999999,
+      "速度 mm/s": 90.00000000000001,
+      "加速度 mm/s²": 4.2862890651542056e-13,
+      "跃度 mm/s³": -3997.1897824411913,
+      "压力角 °": 20.90545006032378,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60,
+      "等速 mm": 14.999999999999995,
+      "等速 mm/s": 45.00000000000001,
+      "等速 mm/s²": 0,
+      "等速 mm/s³": 0,
+      "等加速等减速 mm": 14.99999999999999,
+      "等加速等减速 mm/s": 89.99999999999997,
+      "等加速等减速 mm/s²": null,
+      "等加速等减速 mm/s³": null,
+      "简谐 mm": 14.999999999999991,
+      "简谐 mm/s": 70.68583470577035,
+      "简谐 mm/s²": 1.68322177978134e-13,
+      "简谐 mm/s³": -1569.6927569401787,
+      "摆线 mm": 14.99999999999999,
+      "摆线 mm/s": 90.00000000000001,
+      "摆线 mm/s²": 4.286289065154206e-13,
+      "摆线 mm/s³": -3997.1897824411913,
+      "五次多项式 mm": 14.999999999999986,
+      "五次多项式 mm/s": 84.37500000000001,
+      "五次多项式 mm/s²": 3.3723024372989145e-13,
+      "五次多项式 mm/s³": -3037.5000000000005
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 37,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位移 mm": 0,
+      "速度 mm/s": 0,
+      "加速度 mm/s²": 0,
+      "跃度 mm/s³": null,
+      "压力角 °": 0,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60,
+      "等速 mm": 0,
+      "等速 mm/s": null,
+      "等速 mm/s²": null,
+      "等速 mm/s³": null,
+      "等加速等减速 mm": 0,
+      "等加速等减速 mm/s": 0,
+      "等加速等减速 mm/s²": null,
+      "等加速等减速 mm/s³": null,
+      "简谐 mm": 0,
+      "简谐 mm/s": 0,
+      "简谐 mm/s²": null,
+      "简谐 mm/s³": null,
+      "摆线 mm": 0,
+      "摆线 mm/s": 0,
+      "摆线 mm/s²": 0,
+      "摆线 mm/s³": null,
+      "五次多项式 mm": 0,
+      "五次多项式 mm/s": 0,
+      "五次多项式 mm/s²": 0,
+      "五次多项式 mm/s³": null
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 37,
+    "patch": {
+      "type": 10000000000,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 38,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30,
+      "steps": 48
+    },
+    "case": "default",
+    "result": {
+      "位移 mm": 14.99999999999999,
+      "速度 mm/s": 90.00000000000001,
+      "加速度 mm/s²": 4.2862890651542056e-13,
+      "跃度 mm/s³": -3997.1897824411913,
+      "压力角 °": 20.90545006032378,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 38,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30,
+      "steps": 48
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位移 mm": 0,
+      "速度 mm/s": 0,
+      "加速度 mm/s²": 0,
+      "跃度 mm/s³": null,
+      "压力角 °": 0,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 38,
+    "patch": {
+      "type": 10000000000,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30,
+      "steps": 48
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 39,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30,
+      "allow": 32
+    },
+    "case": "default",
+    "result": {
+      "位移 mm": 14.99999999999999,
+      "速度 mm/s": 90.00000000000001,
+      "加速度 mm/s²": 4.2862890651542056e-13,
+      "跃度 mm/s³": -3997.1897824411913,
+      "压力角 °": 20.90545006032378,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 39,
+    "patch": {
+      "type": 1,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30,
+      "allow": 32
+    },
+    "case": "cycle boundary",
+    "result": {
+      "位移 mm": 0,
+      "速度 mm/s": 0,
+      "加速度 mm/s²": 0,
+      "跃度 mm/s³": null,
+      "压力角 °": 0,
+      "最大压力角 °": 21.222933606401753,
+      "对应位置 °": 55,
+      "最小凸曲率半径 mm": 58.28701410376915,
+      "近休止 °": 60
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 39,
+    "patch": {
+      "type": 10000000000,
+      "law": 3,
+      "h": 30,
+      "r": 48,
+      "roller": 12,
+      "e": 0,
+      "rise": 120,
+      "rest": 60,
+      "fall": 120,
+      "rpm": 30,
+      "allow": 32
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 40,
+    "patch": {
+      "rb": 45,
+      "end": 150
+    },
+    "case": "default",
+    "result": {
+      "展长 mm": 19.634954084936208,
+      "绳长 mm": 19.634954084936204,
+      "展角 °": 25,
+      "点 x mm": 49.08194058138343,
+      "点 y mm": 1.2225099930467105,
+      "正交残差": -5.684341886080802e-14
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 40,
+    "patch": {
+      "rb": 45,
+      "end": 150
+    },
+    "case": "cycle boundary",
+    "result": {
+      "展长 mm": 117.80972450961725,
+      "绳长 mm": 117.80972450961727,
+      "展角 °": 150,
+      "点 x mm": 19.9337190845089,
+      "点 y mm": 124.52621423817476,
+      "正交残差": -9.094947017729282e-13
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 40,
+    "patch": {
+      "rb": 10000000000,
+      "end": 150
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 41,
+    "patch": {
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "m2": 2,
+      "z2": 40,
+      "pa2": 20,
+      "custom": 0,
+      "dist": 60,
+      "rpm": 100
+    },
+    "case": "default",
+    "result": {
+      "从动转速 rpm": -50,
+      "标准中心距 mm": 60,
+      "安装中心距 mm": 60,
+      "工作压力角 °": 19.999999999999975,
+      "重合度": 1.635185963571463,
+      "接触齿对": 2,
+      "啮合线长 mm": 9.65456776729573,
+      "轮 1 转角 °": 59.99999999999999,
+      "基节 mm": 5.904262868187098
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 41,
+    "patch": {
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "m2": 2,
+      "z2": 40,
+      "pa2": 20,
+      "custom": 0,
+      "dist": 60,
+      "rpm": 100
+    },
+    "case": "cycle boundary",
+    "result": {
+      "从动转速 rpm": -50,
+      "标准中心距 mm": 60,
+      "安装中心距 mm": 60,
+      "工作压力角 °": 19.999999999999975,
+      "重合度": 1.635185963571463,
+      "接触齿对": 2,
+      "啮合线长 mm": 9.65456776729573,
+      "轮 1 转角 °": 360,
+      "基节 mm": 5.904262868187098
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 41,
+    "patch": {
+      "m": 10000000000,
+      "z": 20,
+      "pa": 20,
+      "m2": 2,
+      "z2": 40,
+      "pa2": 20,
+      "custom": 0,
+      "dist": 60,
+      "rpm": 100
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 42,
+    "patch": {
+      "mode": 0,
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "h": 1,
+      "shift": 0
+    },
+    "case": "default",
+    "result": {
+      "刀具位移 mm": 20.94395102393195,
+      "滚动弧长 mm": 20.94395102393195,
+      "理论最少齿数": 17.09726434082606,
+      "齿数": 20,
+      "根切风险": "低"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 42,
+    "patch": {
+      "mode": 0,
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "h": 1,
+      "shift": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "刀具位移 mm": 125.66370614359172,
+      "滚动弧长 mm": 125.66370614359172,
+      "理论最少齿数": 17.09726434082606,
+      "齿数": 20,
+      "根切风险": "低"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 42,
+    "patch": {
+      "mode": 10000000000,
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "h": 1,
+      "shift": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 43,
+    "patch": {
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "x": 0.35,
+      "z2": 36,
+      "y": 0
+    },
+    "case": "default",
+    "result": {
+      "基圆半径 mm": 18.79385241571817,
+      "分度齿厚 mm": 3.6511509815624765,
+      "齿顶厚 mm": 1.0976456297835726,
+      "无侧隙中心距 mm": 56.67086158575859,
+      "展角 °": 60
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 43,
+    "patch": {
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "x": 0.35,
+      "z2": 36,
+      "y": 0
+    },
+    "case": "cycle boundary",
+    "result": {
+      "基圆半径 mm": 18.79385241571817,
+      "分度齿厚 mm": 3.6511509815624765,
+      "齿顶厚 mm": 1.0976456297835726,
+      "无侧隙中心距 mm": 56.67086158575859,
+      "展角 °": 360
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 43,
+    "patch": {
+      "m": 10000000000,
+      "z": 20,
+      "pa": 20,
+      "x": 0.35,
+      "z2": 36,
+      "y": 0
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 44,
+    "patch": {
+      "kind": 2,
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "m2": 2,
+      "pa2": 20,
+      "z2": 40,
+      "starts": 2,
+      "beta": 18,
+      "hand": 0,
+      "pair": 0,
+      "axis": 90,
+      "rpm": 60
+    },
+    "case": "default",
+    "result": {
+      "减速比": 20,
+      "输出转速幅值 rpm": 3,
+      "输入分度径 mm": 20,
+      "输出分度径 mm": 80,
+      "节锥角 °": null,
+      "输入角 °": 59.99999999999999
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 44,
+    "patch": {
+      "kind": 2,
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "m2": 2,
+      "pa2": 20,
+      "z2": 40,
+      "starts": 2,
+      "beta": 18,
+      "hand": 0,
+      "pair": 0,
+      "axis": 90,
+      "rpm": 60
+    },
+    "case": "cycle boundary",
+    "result": {
+      "减速比": 20,
+      "输出转速幅值 rpm": 3,
+      "输入分度径 mm": 20,
+      "输出分度径 mm": 80,
+      "节锥角 °": null,
+      "输入角 °": 360
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 44,
+    "patch": {
+      "kind": 10000000000,
+      "m": 2,
+      "z": 20,
+      "pa": 20,
+      "m2": 2,
+      "pa2": 20,
+      "z2": 40,
+      "starts": 2,
+      "beta": 18,
+      "hand": 0,
+      "pair": 0,
+      "axis": 90,
+      "rpm": 60
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 45,
+    "patch": {
+      "teeth": "20 40",
+      "pairs": "外",
+      "idler": 0,
+      "zi": 24,
+      "source": 1,
+      "out": 0,
+      "rpm": 60
+    },
+    "case": "default",
+    "result": {
+      "传动比": -2,
+      "输出 rpm": -30,
+      "输出角 °": -29.999999999999996,
+      "轮 1 rpm": 60,
+      "轮 2 rpm": -30
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 45,
+    "patch": {
+      "teeth": "20 40",
+      "pairs": "外",
+      "idler": 0,
+      "zi": 24,
+      "source": 1,
+      "out": 0,
+      "rpm": 60
+    },
+    "case": "cycle boundary",
+    "result": {
+      "传动比": -2,
+      "输出 rpm": -30,
+      "输出角 °": -180,
+      "轮 1 rpm": 60,
+      "轮 2 rpm": -30
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 45,
+    "patch": {
+      "teeth": null,
+      "pairs": "外",
+      "idler": 0,
+      "zi": 24,
+      "source": 1,
+      "out": 0,
+      "rpm": 60
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 46,
+    "patch": {
+      "fix": 1,
+      "input": 0,
+      "output": 2,
+      "view": 0,
+      "sun": 20,
+      "planet": 20,
+      "ring": 60,
+      "count": 4,
+      "rpm": 120,
+      "second": 1,
+      "n2": -20
+    },
+    "case": "default",
+    "result": {
+      "观察件 rpm": 30,
+      "行星架 rpm": 30,
+      "太阳轮 rpm": 120,
+      "内齿圈 rpm": 0,
+      "行星自转 rpm": -60,
+      "相对自转 rpm": -90,
+      "约束残差": 0,
+      "公转角 °": 15
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 46,
+    "patch": {
+      "fix": 1,
+      "input": 0,
+      "output": 2,
+      "view": 0,
+      "sun": 20,
+      "planet": 20,
+      "ring": 60,
+      "count": 4,
+      "rpm": 120,
+      "second": 1,
+      "n2": -20
+    },
+    "case": "cycle boundary",
+    "result": {
+      "观察件 rpm": 30,
+      "行星架 rpm": 30,
+      "太阳轮 rpm": 120,
+      "内齿圈 rpm": 0,
+      "行星自转 rpm": -60,
+      "相对自转 rpm": -90,
+      "约束残差": 0,
+      "公转角 °": 90
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 46,
+    "patch": {
+      "fix": 10000000000,
+      "input": 0,
+      "output": 2,
+      "view": 0,
+      "sun": 20,
+      "planet": 20,
+      "ring": 60,
+      "count": 4,
+      "rpm": 120,
+      "second": 1,
+      "n2": -20
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 47,
+    "patch": {
+      "za": 18,
+      "zb": 36,
+      "sun": 20,
+      "planet": 20,
+      "ring": 60,
+      "count": 4,
+      "rpm": 120,
+      "condition": 0,
+      "extra": 20
+    },
+    "case": "default",
+    "result": {
+      "前级转速 rpm": -60,
+      "太阳轮 rpm": -60,
+      "行星架 rpm": -15,
+      "共轴差 rpm": 0,
+      "啮合残差": 0,
+      "前级转角 °": 59.99999999999999
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 47,
+    "patch": {
+      "za": 18,
+      "zb": 36,
+      "sun": 20,
+      "planet": 20,
+      "ring": 60,
+      "count": 4,
+      "rpm": 120,
+      "condition": 0,
+      "extra": 20
+    },
+    "case": "cycle boundary",
+    "result": {
+      "前级转速 rpm": -60,
+      "太阳轮 rpm": -60,
+      "行星架 rpm": -15,
+      "共轴差 rpm": 0,
+      "啮合残差": 0,
+      "前级转角 °": 360
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 47,
+    "patch": {
+      "za": 10000000000,
+      "zb": 36,
+      "sun": 20,
+      "planet": 20,
+      "ring": 60,
+      "count": 4,
+      "rpm": 120,
+      "condition": 0,
+      "extra": 20
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 48,
+    "patch": {
+      "mode": 0,
+      "flex": 200,
+      "rigid": 202,
+      "pin": 40,
+      "za": 12,
+      "zb": 36,
+      "rpm": 60
+    },
+    "case": "default",
+    "result": {
+      "输出圈数": -0.0016666666666666666,
+      "传动比": -100,
+      "输出 rpm": -0.6,
+      "齿差": 2
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 48,
+    "patch": {
+      "mode": 0,
+      "flex": 200,
+      "rigid": 202,
+      "pin": 40,
+      "za": 12,
+      "zb": 36,
+      "rpm": 60
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输出圈数": -0.01,
+      "传动比": -100,
+      "输出 rpm": -0.6,
+      "齿差": 2
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 48,
+    "patch": {
+      "mode": 10000000000,
+      "flex": 200,
+      "rigid": 202,
+      "pin": 40,
+      "za": 12,
+      "zb": 36,
+      "rpm": 60
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 49,
+    "patch": {
+      "kind": 0,
+      "slots": 4,
+      "span": 120,
+      "step": 1,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "输出角 °": -6.3611093629270335e-15,
+      "单次分度 °": 90,
+      "驱动角 °": 90,
+      "停歇 s": 3.75,
+      "状态": "等待啮入"
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 49,
+    "patch": {
+      "kind": 0,
+      "slots": 4,
+      "span": 120,
+      "step": 1,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "输出角 °": -90,
+      "单次分度 °": 90,
+      "驱动角 °": 90,
+      "停歇 s": 3.75,
+      "状态": "脱离锁止"
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 49,
+    "patch": {
+      "kind": 10000000000,
+      "slots": 4,
+      "span": 120,
+      "step": 1,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  },
+  {
+    "id": 50,
+    "patch": {
+      "machine": 0,
+      "t0": 0,
+      "w0": 90,
+      "t1": 110,
+      "w1": 140,
+      "t2": 155,
+      "w2": 75,
+      "t3": 260,
+      "w3": 65,
+      "rpm": 12
+    },
+    "case": "default",
+    "result": {
+      "冲突段数": 0,
+      "当前冲突": "否",
+      "送料状态": 1,
+      "定位夹紧状态": 0,
+      "封合状态": 0,
+      "退回状态": 0
+    },
+    "expected": "finite supported values"
+  },
+  {
+    "id": 50,
+    "patch": {
+      "machine": 0,
+      "t0": 0,
+      "w0": 90,
+      "t1": 110,
+      "w1": 140,
+      "t2": 155,
+      "w2": 75,
+      "t3": 260,
+      "w3": 65,
+      "rpm": 12
+    },
+    "case": "cycle boundary",
+    "result": {
+      "冲突段数": 0,
+      "当前冲突": "否",
+      "送料状态": 1,
+      "定位夹紧状态": 0,
+      "封合状态": 0,
+      "退回状态": 0
+    },
+    "expected": "valid pose or documented singularity"
+  },
+  {
+    "id": 50,
+    "patch": {
+      "machine": 10000000000,
+      "t0": 0,
+      "w0": 90,
+      "t1": 110,
+      "w1": 140,
+      "t2": 155,
+      "w2": 75,
+      "t3": 260,
+      "w3": 65,
+      "rpm": 12
+    },
+    "case": "invalid import",
+    "result": "rejected",
+    "expected": "rejected"
+  }
+]
