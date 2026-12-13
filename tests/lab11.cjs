@@ -19,9 +19,10 @@ const base=process.env.LAB_URL||pathToFileURL(path.resolve(__dirname,'../lab/ind
    };
    const room=p.frameLocator('#lab11Room');
    const visit=async(key)=>{
+    // Wait for the host to acknowledge this lesson before inspecting the embedded view.
+    await p.waitForFunction(k=>location.hash==='#lab11/'+k&&localStorage.getItem('kinlab.v1.last3d')===JSON.stringify(k),key);
     await room.locator('#rail button[aria-current] img[src]').waitFor();
     await room.locator('#screen').evaluate(c=>{if(c.clientWidth<240||c.clientHeight<240||!renderer?.info.render.triangles)throw Error('Missing 3D mesh')});
-    await p.waitForFunction(k=>location.hash==='#lab11/'+k&&localStorage.getItem('kinlab.v1.last3d')===JSON.stringify(k),key);
     assert.equal(await room.locator('#name').textContent(),await p.evaluate(k=>roomLesson(k).name,key))
    };
    await p.goto(base);await p.waitForSelector('#lab11Card');
