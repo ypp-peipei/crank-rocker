@@ -1,6 +1,6 @@
 # 机械结构 · 3D 示教室
 
-[打开示教室](https://ypp-peipei.github.io/crank-rocker/lab/3d/)
+[主平台 · 实验室 11](https://ypp-peipei.github.io/crank-rocker/lab/#lab11) · [独立示教室](https://ypp-peipei.github.io/crank-rocker/lab/3d/)
 
 九节课分别使用独立装置。点选零件可淡化其他零件，点「拆开」观察层次。开启「手动」后左右拖动推进演示。进度条下方有三个动作位置，可在暂停时切换两种参数。蓝、金、绿分别标识输入、中间传动和输出。色彩用于教学区分。
 

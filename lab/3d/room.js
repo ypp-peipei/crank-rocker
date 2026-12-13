@@ -12,7 +12,22 @@ const patterns={
 const icon=i=>`<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="${i==='play'||i==='pause'?'currentColor':'none'}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${patterns[i]}"/></svg>`;
 for(const b of document.querySelectorAll('[data-i]'))b.insertAdjacentHTML('afterbegin',icon(b.dataset.i));
 $('brandMark').innerHTML=icon('mark');
-const canvas=$('screen'),scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,4,-4,.1,100),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// In the integrated view, the host page owns navigation and browser history.
+const roomConfig=new URLSearchParams(location.search).get('lab11')||document.querySelector('meta[name="lab11"]')?.content||'';
+const embedded=parent!==window&&roomConfig.match(/^([a-z]+):([01]):([01])$/);
+const postRoom=(action,extra={})=>{
+ if(embedded)parent.postMessage({app:'mechanics-lab11',action,...extra},/^https?:$/.test(location.protocol)?location.origin:'*')
+};
+if(embedded){
+ document.body.classList.add('embedded');
+ document.body.classList.toggle('contrast',embedded[3]==='1');
+ const brand=document.querySelector('.brand'),back=document.createElement('button');
+ back.id='returnLab';back.innerHTML=icon('left')+'<span>目录</span>';back.setAttribute('aria-label','返回课程目录');
+ back.onclick=()=>postRoom('directory');
+ const label=document.createElement('strong');label.textContent='实验室 11 · 3D 机械结构';
+ brand.replaceWith(back,label);
+}
+const canvas=$('screen'),scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,4,-4,.1,100),reduced=embedded?embedded[2]==='1':matchMedia('(prefers-reduced-motion: reduce)').matches;
 const shots=window.machineShots||{},imageFor=key=>shots[key]||'preview/'+key+'.webp';
 let renderer,studio,floorMesh,rig,m,model,step,course,alt=0,u=0,dir=1,playing=false,lastTime,dirty=true,zoom=1,yaw=0,pitch=0,target=vec(),fit=6,open=0,openGoal=0,focus=-1,points=[],disposed=false,manual=false;
 const ghost=new T.MeshStandardMaterial({color:0x99b2d4,transparent:true,opacity:.085,depthWrite:false,side:T.DoubleSide,roughness:.6});
@@ -167,6 +182,22 @@ function courseAt(i){
  $('topic').textContent='第 '+pad(course+1)+' 课　 /　'+m.topic;
  $('name').textContent=$('stamp').textContent=m.name;$('task').textContent=m.task;$('metric').textContent=m.read;
  document.title=m.name+' · 机械结构示教室';
+ if(!embedded&&/^https?:$/.test(location.protocol)){
+  const link=document.getElementById('hostLink')||document.createElement('a');
+  link.id='hostLink';link.href='../#lab11/'+m.key;
+  link.textContent='在主平台打开实验室 11 ↗';
+  document.querySelector('footer').prepend(link)
+ }
+ if(embedded){
+  postRoom('lesson',{key:m.key});
+  document.getElementById('related2d')?.remove();
+  if(m.model){
+   const link=document.createElement('button');
+   link.id='related2d';link.textContent='查看平面模型 '+pad(m.model);
+   link.onclick=()=>postRoom('related',{key:m.key});
+   document.querySelector('.panel').append(link)
+  }
+ }
  $('roles').innerHTML=m.roles.map((name,i)=>`<button aria-pressed="false"><i style="--tone:${['#1762dc','#df8a17','#009985'][i]}"></i><span>${['输入','传递','输出'][i]}</span>${name}${icon('right')}</button>`).join('');
  [...$('roles').children].forEach((b,i)=>b.onclick=()=>selectRole(i));
  $('factor').textContent=m.adjust[0];$('choose').innerHTML=m.adjust.slice(1).map(name=>'<button>'+name+'</button>').join('');
@@ -179,10 +210,13 @@ function courseAt(i){
  rail.scrollLeft=selected.offsetLeft-rail.offsetLeft+selected.offsetWidth/2-rail.clientWidth/2;
  if(renderer){variant(0);play(!reduced)}else{$('still').src=imageFor(m.key);syncFocus()}
 }
-function change(i){const next=machines[(i+machines.length)%machines.length];location.hash=next.key}
-function route(){const idx=machines.findIndex(v=>v.key===location.hash.slice(1));courseAt(idx===-1?5:idx)}
+function change(i){
+ if(embedded){courseAt(i);window.scrollTo(0,0);return}
+ const next=machines[(i+machines.length)%machines.length];location.hash=next.key
+}
+function route(){const idx=machines.findIndex(v=>v.key===(embedded?embedded[1]:location.hash.slice(1)));courseAt(idx===-1?5:idx)}
 function projection(){
- document.body.classList.toggle('project');const flag=document.body.classList.contains('project');
+ document.body.classList.toggle('project');const flag=document.body.classList.contains('project');postRoom('projection',{project:flag});
  $('big').innerHTML=icon(flag?'close':'expand')+(flag?'退出投影':'课堂投影');$('big').setAttribute('aria-label',flag?'退出投影':'课堂投影');window.scrollTo(0,0);resize()
 }
 function controls(){
@@ -230,6 +264,6 @@ function controls(){
  });
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();play(false)});
  canvas.addEventListener('webglcontextrestored',()=>location.reload());
- window.addEventListener('hashchange',route);new ResizeObserver(resize).observe($('stage'))
+ if(!embedded)window.addEventListener('hashchange',route);new ResizeObserver(resize).observe($('stage'))
 }
 setup();controls();resize();route();requestAnimationFrame(frame);

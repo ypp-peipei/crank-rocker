@@ -36,7 +36,7 @@ function printDoc(){
  }
  window.print();unopened.forEach(x=>x.open=false);for(const [el,old,a] of hide){a.remove();el.hidden=old}
 }
-const sections=[['home','模型库','Grid2X2'],['labs','课程实验','FlaskConical'],['project','专题研究','NotebookPen'],['quiz','练习中心','GraduationCap'],['learn','课程资源','BookOpen']];
+const sections=[['home','模型库','Grid2X2'],['lab11','3D 实验室','Boxes'],['labs','课程实验','FlaskConical'],['project','专题研究','NotebookPen'],['quiz','练习中心','GraduationCap'],['learn','课程资源','BookOpen']];
 const unitTitles=['绪论','典型机构系统认知','机械结构分析','实验一 · 运动简图测绘','平面机构运动分析','力分析与机械效率','机械平衡','系统动力学','实验二 · 动力参数测定','平面连杆机构','实验三 · 连杆分析','凸轮设计','齿轮设计','齿轮系设计','其他常用机构','系统方案设计与专题研究'];
 const routes=['learn','m2','group0','exp1','group1','group2','group3','group4','exp2','group5','exp3','group6','group7','group8','group9','project'];
 const demoIds=[2,9,17,21,27,28,36,41,46,49];
@@ -65,6 +65,7 @@ function directory(){
   let ids=seq(b-a+1,j=>a+j).filter(id=>found([pad(id),titles[id],n,l,t,en,models[id].question,models[id].formula].join(' ')));
   if(ids.length)out+=labCard(i,ids)
  });
+ if(chosenGroup===-1||q)out+=roomCard(q);
  }
  if(tab===1||q)unitTitles.forEach((s,i)=>{if(found(s))out+=navlink(routes[i],`<span class="blue">单元 ${pad(i+1)}</span><h3>${s}　${ic('ArrowRight')}</h3>`,'','box')});
  if(tab===2||q)out+=expCards(q);
@@ -74,15 +75,18 @@ function directory(){
 function home(group=-1){
  chosenGroup=group;tab=0;filter='';
  const last=load('last',28),has=last!==28&&models[last];
+ const resume=load('resume3d',false)&&roomLesson(load('last3d'));
+ const next=resume?navlink('lab11/'+resume.key,'继续学习 · '+resume.name,'History','btn'):
+  has?navlink('m'+last,'继续学习 '+pad(last),'History','btn'):navlink('m28','四杆机构','Activity','btn');
  page.innerHTML=`${group===-1?`<section class="card hero">
  <div><div class="kicker">机械原理　/　本科课程</div><h1>机械原理交互实验室</h1>
- <p>转动曲柄，观察摇杆换向。改变杆长，再用运动曲线验证你的判断。</p>
- <div class="wrap">${navlink('m28','探索四杆机构 '+ic('ArrowRight'),'','btn primary')}${has?navlink('m'+last,'继续学习 '+pad(last),'History','btn'):navlink('m2','虚拟示教板','Boxes','btn')}</div>
+ <p>从运动简图到 3D 装配，动手探索 11 个实验室里的机械结构。</p>
+ <div class="wrap">${navlink('lab11','实验室 11 · 3D 机械结构','Boxes','btn primary')}${next}</div>
  </div><div class="heroArt dots"><svg id="heroView" viewBox="0 0 720 400" role="img" aria-label="可拖动的曲柄摇杆机构"></svg><span>拖动蓝色曲柄试一试</span></div>
  </section>`:`<div class="between"><h1>${labs[group][2]}</h1>${navlink('home','全部模型','Grid2X2','btn')}</div>`}
  <div class="finder"><h2>课程目录</h2><div class="tabFilter" id="filterTabs">${seg(['机构','章节','实验','考点'],'filter')}</div><div class="search">${ic('Search')}<input id="search" type="search" placeholder="搜索模型、编号或知识点" aria-label="搜索课程"></div></div>
  <div class="triple" id="catalogue"></div>
- <div class="between units"><span class="muted">16 个单元　·　50 个模型　·　3 个实验</span>${navlink('learn','术语与参考资料','BookOpen')}</div>`;
+ <div class="between units"><span class="muted">16 个单元　·　11 个实验室　·　50 个模型　·　9 套 3D 装置　·　3 个实验</span>${navlink('learn','术语与参考资料','BookOpen')}</div>`;
  directory();$('search').oninput=e=>{filter=e.target.value;directory()};
  action.filter=i=>{tab=+i;chosenGroup=-1;$('filterTabs').innerHTML=seg(['机构','章节','实验','考点'],'filter',tab);$('search').value=filter='';directory()};
  let el=$('heroView');
@@ -110,20 +114,23 @@ function settings(){
 function go(top=true){
  cleanup();clearTimeout(toastTimeout);$('toast').hidden=true;cleanup=()=>{};session=null;document.body.classList.remove('projector');$('modal').close();zone=[];hoverPart='';
  let [path,sub]=(location.hash.slice(1)||'home').split('/');current=path;
+ if(path==='group10')path=current='lab11';
  let active=/^exp/.test(path)?'labs':/^m\d|^group/.test(path)?'home':path;
  const nav=sections.map(([k,n,i])=>navlink(k,n,i,k===active?'sel':'')).join('');
  $('top').innerHTML=`<div class="topbar"><a class="brand" href="#home"><img src="icon.png" alt="">机械原理</a><nav class="nav">${nav}</nav><div class="row tight">${tool('index','查找模型','Search','quiet')}${tool('settings','设置与快捷键','Settings2','quiet')}${tool('menu','课程导航','Menu','onlyMobile quiet')}</div></div>`;
- action={close:()=>$('modal').close(),settings,menu:()=>modal('课程导航',sections.map(([k,n,i])=>navlink(k,n,i,'btn')).join('')),index:()=>{modal('打开模型','<input id="quick" type="search" placeholder="输入编号或模型名"><div id="found"></div>');const show=()=>{$('found').innerHTML=links(seq(50,i=>i+1).filter(i=>(pad(i)+titles[i]+labs[models[i].group][1]).includes($('quick').value.trim())))};show();$('quick').oninput=show;$('quick').focus()},print:printDoc};
+ action={close:()=>$('modal').close(),settings,menu:()=>modal('课程导航',sections.map(([k,n,i])=>navlink(k,n,i,'btn')).join('')),index:()=>{modal('打开模型','<input id="quick" type="search" placeholder="输入编号或模型名"><div id="found"></div>');const show=()=>{$('found').innerHTML=quickResults($('quick').value)};show();$('quick').oninput=show;$('quick').focus()},print:printDoc};
  document.title=(models[+path.slice(1)]&&path[0]==='m'?titles[+path.slice(1)]:sections.find(x=>x[0]===path)?.[1]||'交互实验室')+' · 机械原理';
  if(/^m\d+$/.test(path)&&models[+path.slice(1)])studio(+path.slice(1));
  else if(/^group[0-9]$/.test(path))home(+path.slice(-1));
+ else if(path==='lab11')mountLab11(sub);
  else if(path==='labs')labHome();
  else if(/^exp[123]$/.test(path))experiment(+path.slice(-1));
  else if(path==='project')projectPage();
  else if(path==='quiz')quizPage(+sub||0);
  else if(path==='learn')resourcePage();
  else home();
- if(top)window.scrollTo(0,0)
+ if(path==='home'&&sub==='lab11')$('lab11Card').scrollIntoView({block:'center'});
+ else if(top)window.scrollTo(0,0)
 }
 function boot(){
  document.body.insertAdjacentHTML('afterbegin',sprite.replace('<defs>','<defs>'+metalDefs));applyPrefs();

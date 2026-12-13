@@ -1,8 +1,14 @@
 # 机械原理交互实验室
 
-[打开教学平台](https://ypp-peipei.github.io/crank-rocker/lab/) · [原曲柄摇杆单页](https://ypp-peipei.github.io/crank-rocker/)
+[打开教学平台](https://ypp-peipei.github.io/crank-rocker/lab/) · [实验室 11 · 3D 机械结构](https://ypp-peipei.github.io/crank-rocker/lab/#lab11) · [原曲柄摇杆单页](https://ypp-peipei.github.io/crank-rocker/)
 
-平台覆盖 16 个单元，按 10 个实验室组织 50 个模型。浏览器直接完成计算和绘图。手机可用 Safari 打开平台地址，在分享菜单选择「添加到主屏幕」。电脑可在本地打开 `lab/index.html`。
+平台覆盖 16 个单元，共 11 个实验室。前 10 个实验室保留 50 个原有模型，实验室 11 包含 9 套可拆装的三维装置。浏览器直接完成计算和绘图。手机可用 Safari 打开平台地址，在分享菜单选择「添加到主屏幕」。电脑可在本地打开 `lab/index.html`。
+
+## 实验室 11 　3D 机械结构
+
+从首页进入 3D 实验室，或直接在课程目录中选择装置。支持装置名称和关键词检索、继续学习及课堂投影。切换装置后可复制地址分享当前课程。凸轮、行星轮系和槽轮可在对应平面模型与 3D 课之间切换。
+
+[九课目录与操作说明](lab/3d/README.md) · [行星减速器](https://ypp-peipei.github.io/crank-rocker/lab/#lab11/planet) · [SCARA 机械臂](https://ypp-peipei.github.io/crank-rocker/lab/#lab11/robot)
 
 ## 课堂上可以试的五个操作
 
@@ -32,4 +38,5 @@
 
 - `node tests/check.cjs` 运行 274 项检查并生成 `tests/cases.json`，另检查 132 个工况。包括默认、周期边界、异常参数，以及指定算例、运动学差分和能量积分步长对照。自动检查覆盖的是选定情形。
 - 在可用 Playwright 和 Chromium 的环境中分别运行 `node tests/ui.cjs` 与 `node tests/flows.cjs`。前者输出 1440 与 390 像素视口的模型截图及检查结果，后者检查触控、投影、方案往返、实验报告、打印和专题比较。环境变量 `SHOTS` 可改变截图目录，`LAB_URL` 可指定已部署的入口，`CHROME_PATH` 可指定浏览器可执行文件。
-- `python3 tests/standalone.py mechanics-lab.html` 生成可本地打开的单文件。运行教学模型无需网络，访问外部参考资料需要联网。
+- `python3 tests/standalone.py mechanics-lab.html` 生成含实验室 11 的离线单文件。运行教学模型无需网络，访问外部参考资料需要联网。
+- `node tests/lab11.cjs` 检查桌面与移动端的嵌入导航、搜索、拆装和模型跳转。需要可用的 Playwright 和支持 WebGL 2 的 Chromium。

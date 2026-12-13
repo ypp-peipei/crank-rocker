@@ -76,7 +76,7 @@ function kit(){
 }
 // 1 — wheel hub bearing. Pitch radius R, ball radius b. Two no-slip contact conditions.
 machines.push({
- key:'bearing',name:'轮毂轴承',topic:'滚动连接',task:'内圈转一周，钢球会跟着绕一周吗？',
+ ...roomLessons[0],task:'内圈转一周，钢球会跟着绕一周吗？',
  trick:'盯住带标记的钢球。它一边自转，一边沿滚道公转。保持架把相邻的球隔开。',
  roles:['旋转内圈','滚动体','保持架'],details:['内圈随轮轴旋转，外圈固定。','接触理想无滑动。钢球上的黑点表示自转。','保持架跟随球心公转，速度低于内圈。'],
  adjust:['钢球数','8 颗','10 颗'],read:'保持架转角',start:.18,size:5.8,view:[.52,.31],floor:-2.42,seconds:6,
@@ -98,7 +98,7 @@ machines.push({
 });
 // 2 — sliding jaw / screw. One local length unit = 20 mm.
 machines.push({
- key:'vise',name:'平口台钳',topic:'螺旋进给',task:'同样转动手柄两圈，活动钳口能前进多远？',
+ ...roomLessons[1],task:'同样转动手柄两圈，活动钳口能前进多远？',
  trick:'手柄带动丝杠旋转。丝杠穿过固定螺母，前端推着活动钳口沿两条平行导轨移动。',
  roles:['横向手柄','进给丝杠','活动钳口'],details:['手柄会随丝杠一起前进和后退。','金色螺纹在支座内转动。导程是每转一圈的轴向位移。','导轨限制钳口旋转，使它只沿夹紧方向移动。'],
  adjust:['丝杠导程','4 mm','8 mm'],read:'钳口前进',start:.26,size:6.2,view:[.68,.49],floor:-1.55,seconds:9,
@@ -133,7 +133,7 @@ machines.push({
 });
 // 3 — open belt. Belt points follow the common external tangents and the two wrap arcs.
 machines.push({
- key:'belt',name:'台钻带轮',topic:'带传动',task:'换一个更大的从动带轮，钻轴转得更快还是更慢？',
+ ...roomLessons[2],task:'换一个更大的从动带轮，钻轴转得更快还是更慢？',
  trick:'看带面标记经过上下两条直边。忽略打滑时，两轮的轮缘线速度一致，直径大的轮每秒转过的角度更小。',
  roles:['电机带轮','传动带','钻轴带轮'],details:['小带轮与电机输出轴同轴。','开口带绕过两轮，两段直边都是外公切线。','从动带轮带着钻轴转动。白色刻线方便数圈。'],
  adjust:['大轮直径','小轮的 2 倍','小轮的 1.5 倍'],read:'钻轴转角',start:.13,size:5.85,view:[.22,.45],floor:-1.92,seconds:5.6,
@@ -166,7 +166,7 @@ machines.push({
 
 // 4 — overhead cam and spring-loaded valve. Eccentric circle and a translating roller.
 machines.push({
- key:'valve',name:'气门配气',topic:'凸轮与从动件',task:'凸轮轴的中心没动，为什么气门会上下移动？',
+ ...roomLessons[3],task:'凸轮轴的中心没动，为什么气门会上下移动？',
  trick:'轴心和圆盘的几何中心错开了一段距离。圆盘下压滚子，回转时弹簧推动气门复位。选更大的偏心距再看最大开度。',
  roles:['偏心凸轮','滚子挺柱','气门与弹簧'],details:['蓝盘绕银色轴心旋转，白点标出偏心方向。','金色滚子始终与圆盘外切，挺柱只能上下移动。','弹簧上端跟随挺柱，下端支承在固定座上。气门向下打开。'],
  adjust:['偏心距','3 mm','6 mm'],read:'气门升程',start:.24,size:6.85,view:[.41,.14],floor:-2.93,seconds:5.5,
@@ -200,7 +200,7 @@ machines.push({
 });
 // 5 — pinion and translating rack. The straight flank matches the 20-degree pressure angle.
 machines.push({
- key:'rack',name:'齿条转向器',topic:'齿轮齿条',task:'方向轴左右转动，横拉杆如何改变移动方向？',
+ ...roomLessons[4],task:'方向轴左右转动，横拉杆如何改变移动方向？',
  trick:'看小齿轮下方的啮合处。转动相同的角度，换用齿数更多、模数相同的齿轮，齿条移动的距离更大。',
  roles:['输入轴','小齿轮','齿条与拉杆'],details:['手轮和小齿轮刚性相连，同角度转动。','齿轮的分度圆与齿条的分度线作纯滚动。','齿条沿导轨左右滑动。这里单独展示转向器内部，省略车轮和转向节。'],
  adjust:['齿轮齿数','18 齿','24 齿'],read:'齿条位移',start:.13,size:6.25,view:[.28,.36],floor:-1.98,seconds:7,
@@ -231,7 +231,7 @@ machines.push({
 });
 // 6 — fixed annulus. The three planet axes are evenly spaced. All three meshes share module m.
 machines.push({
- key:'planet',name:'行星减速器',topic:'轮系与减速',task:'三个行星轮都在自转，谁把它们的公转传到输出轴？',
+ ...roomLessons[5],task:'三个行星轮都在自转，谁把它们的公转传到输出轴？',
  trick:'观察绿色行星架上的轴销。齿圈锁在机壳上，行星架把三根销轴的运动汇合到中心输出轴。试着拆开前后两层。',
  roles:['太阳轮','行星轮组','行星架'],details:['内侧蓝色太阳轮由背后的输入轴驱动。灰色内齿圈固定。','金色行星轮同时与太阳轮、内齿圈啮合，在自转的同时绕中心公转。','三个销轴的位置由绿色行星架保持。中央短轴就是减速后的输出端。'],
  adjust:['太阳轮 / 行星轮','18 / 18 齿','24 / 15 齿'],read:'行星架转角 · 减速比',start:.21,size:6.24,view:[.46,.32],floor:-2.75,seconds:5.6,
@@ -265,7 +265,7 @@ machines.push({
 });
 // 7 — external Geneva drive. The radial slot follows the pin during engagement only.
 machines.push({
- key:'geneva',name:'槽轮分度台',topic:'间歇定位',task:'电机一直转，为什么工作台会停下来等下一件工件？',
+ ...roomLessons[6],task:'电机一直转，为什么工作台会停下来等下一件工件？',
  trick:'金色拨销进入槽后才推动工作台。拨销退出时，锁止盘的圆弧对准槽间凹面，工作台保持位置。',
  roles:['主动拨盘','拨销','槽轮工作台'],details:['蓝色圆盘连续转动。正面锁止弧的缺口给槽轮让位。','拨销沿径向槽滑动，进入和退出的瞬间，工作台的角速度为零。','每次驱动只前进一个工位。改变槽数，比较一步的角度。'],
  adjust:['工位数','4 工位','6 工位'],read:'单次分度',start:.44,size:5.68,view:[.08,.53],floor:-2.17,seconds:6.2,
@@ -307,7 +307,7 @@ machines.push({
 
 // 8 — universal joint. A is the driving trunnion, B is perpendicular to A and to the driven axis.
 machines.push({
- key:'joint',name:'十字轴万向节',topic:'空间传动',task:'两根轴不在一条直线上，转动怎样跨过折角？',
+ ...roomLessons[7],task:'两根轴不在一条直线上，转动怎样跨过折角？',
  trick:'把观察角度转到正面，看十字轴的两对轴颈如何分别在两个叉头里摆动。增大轴夹角，输出转速的波动也会更明显。',
  roles:['输入叉','十字轴','输出叉'],details:['蓝色叉头绕水平轴匀速转动。','十字轴两对轴颈始终相互垂直。两对轴颈分别允许叉头相对摆动。','绿色叉头只绕倾斜的输出轴转动。单个万向节两端平均转速相同，瞬时转速会不同。'],
  adjust:['两轴夹角','15°','32°'],read:'输出 / 输入转速',start:.12,size:6.8,view:[.33,.36],floor:-2.79,seconds:7,
@@ -341,7 +341,7 @@ machines.push({
 });
 // 9 — SCARA with two planar revolute joints, one vertical prismatic joint, and a suction tool.
 machines.push({
- key:'robot',name:'SCARA 机械臂',topic:'自动取放',task:'让工件沿直线移动，两节臂需要同时转动吗？',
+ ...roomLessons[8],task:'让工件沿直线移动，两节臂需要同时转动吗？',
  trick:'先看吸盘下降和拾取，再从上方观察肘关节。切换搬运路径，比较末端直线插补和两个关节各自插补的差别。',
  roles:['肩关节','肘关节','升降吸盘'],details:['第一轴固定在立柱上，带动蓝色大臂在水平面内转动。','第二轴随大臂移动。两轴协同决定末端的水平位置。','吸盘负责竖直升降。到达工位后才放下工件，吸附状态按动作顺序给定。'],
  adjust:['搬运路径','末端直线','关节插补'],read:'当前动作',start:.246,size:6.75,view:[.64,.48],floor:-1.81,seconds:13,

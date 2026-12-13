@@ -1,7 +1,7 @@
 'use strict';
 const experiments=['平面机构运动简图测绘','机械动力参数测定','平面连杆机构设计与特性分析'];
 function expCards(q=''){return experiments.map((n,i)=>n.includes(q)?navlink('exp'+(i+1),'<span class="blue">实验 '+(i+1)+' · 2 学时</span><h3>'+n+' '+ic('ArrowRight')+'</h3>','','box'):'').join('')}
-function labHome(){page.innerHTML='<div class="stack"><h1>课程实验</h1><p>按实验记录预测、仿真和实测，最终导出报告。仿真数据不能替代实物测量。</p><div class="triple">'+expCards()+'</div></div>'}
+function labHome(){page.innerHTML='<div class="stack"><div class="between wrap"><h1>课程实验</h1>'+navlink('lab11','实验室 11 · 3D 机械结构','Boxes','btn')+'</div><p>按实验记录预测、仿真和实测，最终导出报告。仿真数据不能替代实物测量。</p><div class="triple">'+expCards()+'</div></div>'}
 
 
 // Course notebooks are local to this origin. Only an explicit download includes student work.

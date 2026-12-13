@@ -28,3 +28,31 @@ body.project #rail,body.project .panel,body.project footer,body.project #help{di
 @media(min-width:881px){body.project #stamp{left:32%;right:25%;font-size:22px}}
 @media(max-width:880px){body.project #stamp{text-align:left;left:17px;top:55px;font-size:16px}}
 @media(max-height:550px) and (orientation:landscape){body.project #stamp{top:auto;bottom:10px;left:36%}}
+
+/* Compact breadcrumb in the course platform, with the existing lesson controls. */
+body.embedded header{background:none;border:0}
+body.embedded .top{height:53px;padding-top:10px;justify-content:flex-start;gap:14px}
+.embedded .top>.row{margin-left:auto}
+.embedded .top strong{font-size:18px;font-weight:625;letter-spacing:.01em}
+#returnLab{gap:3px;padding-inline:8px;color:var(--blue)}
+#related2d{color:var(--blue);background:#f4f8ff;border-color:#d7e6ff;margin-top:-6px}
+body.embedded #rail{padding-block:12px 16px}
+body.embedded.project #stamp{pointer-events:none}
+body.embedded.contrast{--muted:#314562;--line:#8293a8;--navy:#0b203b;--blue:#103fbf}
+body.contrast #desc,body.contrast #guide,body.contrast #task{color:#142d4a}
+@media(min-width:881px){
+ body.embedded #stage{min-height:clamp(362px,calc(100svh - 405px),810px)}
+ body.embedded .panel{gap:14px;padding-block:18px}
+ body.embedded #rail img{max-height:73px}
+}
+@media(max-width:610px){
+ body.embedded .top{height:43px;gap:8px;padding-top:7px}
+ body.embedded .top strong{font-size:15px}
+ body.embedded #rail{padding:9px 0}
+ body.embedded #stage{height:clamp(295px,42svh,450px)}
+ body.embedded .top button{width:34px;min-height:34px}
+ body.embedded #returnLab span{display:none}
+ body.embedded.project #stage{height:auto}
+}
+@media(max-height:550px) and (orientation:landscape){body.embedded .top{height:38px;padding-top:3px}body.embedded #rail{padding-block:6px}}
+#hostLink{color:var(--blue);font-weight:550}footer{flex-wrap:wrap}

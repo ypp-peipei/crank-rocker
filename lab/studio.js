@@ -18,7 +18,7 @@ function studio(id){
  const slot=load('compare'+id);
  const ctx=session={m,id,state,mode:0,step:0,metric:'',lock:{},history:[],future:[],compare:null,align:'phase',run:[],records:load('log'+id,[]),goal:null};
  if(slot)try{let p=validate(m,slot.p);if(!read(m,p,slot.u).error)ctx.compare={...slot,p}}catch{}
- save('last',id);vis={...vis,...load('layers',{}),detail:3};
+ save('last',id);save('resume3d',false);vis={...vis,...load('layers',{}),detail:3};
  let draft=null,playing=false,dir=1,mult=prefs.reduced?.5:1,raf,last,drag=null,prevGood,shapeZoom=1,oldDims='',cacheTimer;
  let legends=legendFor(id);
  page.innerHTML=`<div class="coursebar">
@@ -49,7 +49,7 @@ function studio(id){
  <section class="box"><div class="between">${head('Lightbulb','观察与验证')}${btn('explain','逐步讲解','BookOpen','sm')}</div><h3>${m.question}</h3><div class="formula">${m.formula}</div><p>${m.assume}</p><div class="wrap" id="special"></div>
  <small>${refHTML(m.group)}　·　手动拖动或暂停后读数，点击时间或角度可精确定位。</small></section>
  <section class="box"><div class="between">${head('NotebookPen','我的结论')}${btn('record','记录当前值','Plus','sm')}</div><textarea id="notes" rows="4" placeholder="改变了什么？读数如何变化？写下证据与适用条件。">${esc(load('note'+id,''))}</textarea><small>保存在本机浏览器，不随参数方案分享。</small>
- <div class="wrap">${[1,2,3].filter(i=>{let [a,b]=[[2,7],[24,27],[28,35]][i-1];return id>=a&&id<=b}).map(i=>navlink('exp'+i,'实验 '+i,'FlaskConical','btn')).join('')}${navlink('project','加入专题研究','ArrowUpRight','btn')}${btn('practice','配套练习','GraduationCap','sm')}</div></section></div>`;
+ <div class="wrap">${[1,2,3].filter(i=>{let [a,b]=[[2,7],[24,27],[28,35]][i-1];return id>=a&&id<=b}).map(i=>navlink('exp'+i,'实验 '+i,'FlaskConical','btn')).join('')}${relatedRoom(id)}${navlink('project','加入专题研究','ArrowUpRight','btn')}${btn('practice','配套练习','GraduationCap','sm')}</div></section></div>`;
  const cText=d=>Object.entries(d).slice(0,3).map(([k,v])=>k+' = '+fmt(v)).join('　');
  const drawing=$('drawing'),chart=$('chart'),select=$('channel');
  const getAct=name=>document.querySelector('[data-act="'+name+'"]');
